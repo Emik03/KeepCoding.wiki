@@ -1,8 +1,8 @@
-### `Start()` and `Awake()`
+### [`Start()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Start.html) and [`Awake()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html)
 
-The first method that gets called on a MonoBehaviour is the `Awake()` method.
-Because `ModuleScript` uses `Awake()`, it means that in most cases, you want to use `Start()` as your initialization method.
-In the event that you have to use `Awake()`, you must specify the `new` keyword, as well as calling the `ModuleScript`'s `Awake()`.
+The first method that gets called on a [MonoBehaviour](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html) is the [`Awake()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html) method.
+Because `ModuleScript` uses [`Awake()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html), it means that in most cases, you want to use [`Start()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Start.html) as your initialization method.
+In the event that you have to use [`Awake()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html), you must specify the `new` keyword, as well as calling the `ModuleScript`'s [`Awake()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html).
 
 ```cs
 private void Start()
@@ -32,11 +32,9 @@ protected override void OnActivate()
 
 Don't get intimidated by the special keywords! `protected` is simply the accessibility needed to go from `ModuleScript` to your module, while `override` means that you want to replace a method from `ModuleScript`.
 
-Now we have established 2 ways to do the same thing, either assign the event with `Assign()` or use `OnActivate()`. In most situations overriding `OnActivate()` is clearer, however if you need to do something more dynamic, or you simply want to run one simple action, `Assign` is just as fine.
-
 ### `OnTimerTick()`
 
-`OnTimerTick()` is a method that will run whenever the total amount of seconds left on the timer change. If you do use this override remember to add `KMBombInfo` as a component on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html) as your module script component.
+`OnTimerTick()` is a method that will run whenever the total amount of seconds left on the timer change. If you do use this override remember to add `KMBombInfo` as a [component](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html) as your module script [component](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html).
 
 In order to get the amount of time left, you simply get the property `TimeLeft`.
 
