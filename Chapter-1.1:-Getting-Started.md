@@ -1,6 +1,8 @@
 Using this library, there are 2 types of scripts you'll be making as part of the module-creation process.
 Both classes that you are deriving from are still MonoBehaviours, which means that both script files should be added as components to your module.
 
+### `ModuleScript`
+
 The first one is the module itself, which will be deriving the `ModuleScript` class.
 
 ```cs
@@ -11,6 +13,8 @@ public class ExampleModuleScript : ModuleScript
     // This is where all of your code relating to the module goes, this includes handling logging, strikes/solves, and so on.
 }
 ```
+
+### `TPScript`
 
 The second one is for Twitch Plays support, which will be deriving the `TPScript` class.
 
@@ -24,9 +28,10 @@ public class ExampleModuleTPScript : TPScript<ExampleModuleScript>
 {
     protected override IEnumerator ProcessTwitchCommand(string command)
     {
+        Module.Log("User has typed " + command);
     }
 
-    protected override IEnumerator TwitchHandleForcedSolve();
+    protected override IEnumerator TwitchHandleForcedSolve()
     {
         /* 
             "Module" exists as part of the TPScript.
