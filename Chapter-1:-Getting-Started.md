@@ -49,7 +49,7 @@ In all of the following methods, you can optionally explicitly allow null to be 
 ### `Get<T>()`
 ---
 
-`Get<T>()` is a method that will return the data type requested, acting as a `[GetComponent<T>()](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.GetComponent.html)`. The major difference here is that calling this method repeatedly is not inefficient because it will cache the result in a `[Dictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=net-5.0)<[Type](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=net-5.0), [Component[]](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html)>`. It will still cache every instance of the data type, but only return the first one found.
+`Get<T>()` is a method that will return the data type requested, acting as a [`GetComponent<T>()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.GetComponent.html). The major difference here is that calling this method repeatedly is not inefficient because it will cache the result in a [`Dictionary`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=net-5.0)<[Type](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=net-5.0), [Component[]](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html)>. It will still cache every instance of the data type, but only return the first one found.
 
 ```cs
 // This will get the main module selectable.
@@ -72,7 +72,7 @@ var audio = GetAll<KMAudio>(allowNull: true);
 ### `Cache<T>()`
 ---
 
-`Cache<T>()` is the method that is being called by `Get<T>()` and `GetAll<T>()`, where you need to specify a method to call for caching. This method should be used whenever you need to cache the returned values of expensive methods that return `[Component[]](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html)`.
+`Cache<T>()` is the method that is being called by `Get<T>()` and `GetAll<T>()`, where you need to specify a method to call for caching. This method should be used whenever you need to cache the returned values of expensive methods that return [`Component[]`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html).
 
 ```cs
 // This will get every instance of type "Renderer" from the game object's children.
