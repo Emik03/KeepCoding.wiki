@@ -1,8 +1,9 @@
 ### `Routine`
+---
 
-`Routine` is a container for Coroutines. There can be anywhere from 0 to 4 arguments.
+`Routine` is a container for [Coroutines](https://docs.unity3d.com/Manual/Coroutines.html). There can be anywhere from 0 to 4 arguments.
 
-The constructor makes you pass in the [`IEnumerator`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator?view=net-5.0) you want to run, as well as the [`MonoBehaviour`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html) to run it from.
+The [constructor](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/constructors) makes you pass in the [`IEnumerator`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator?view=net-5.0) you want to run, as well as the [`MonoBehaviour`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html) to run it from.
 
 ```cs
 private Routine<int> _routine;
@@ -18,9 +19,10 @@ private IEnumerator Test(int i)
 }
 ```
 
-Notice the `this` keyword, which comes from the fact that we require an instance of a `MonoBehaviour`, in which if you're coding from `ModuleScript` will simply be itself. However, if you use a class that doesn't inherit from `MonoBehaviour` (including the base classes) then using `this` will not work because it isn't a `MonoBehaviour`.
+Notice the [`this`](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/this) keyword, which comes from the fact that we require an instance of a [`MonoBehaviour`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html), in which if you're coding from `ModuleScript` will simply be itself. However, if you use a [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) that doesn't inherit from [`MonoBehaviour`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html) (including the base [classes](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes)) then using [`this`](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/this) will not work because it isn't a [`MonoBehaviour`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html).
 
-## Methods
+### Methods
+---
 
 To start it, you can simply use the `Start()` method.
 
@@ -59,23 +61,24 @@ _routine.Stop();
 _routine.StopAll();
 ```
 
-## Properties
+### Properties
+---
 
-### `IsRunning` (bool)
+#### `IsRunning` (bool)
 
 Determines whether any coroutine is currently running.
 
-### ``Coroutines`` ([List](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1?view=net-5.0)<[Coroutine](https://docs.unity3d.com/2017.4/Documentation/Manual/Coroutines.html)>)
+#### ``Coroutines`` ([List](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1?view=net-5.0)<[Coroutine](https://docs.unity3d.com/2017.4/Documentation/Manual/Coroutines.html)>)
 
 The list containing all coroutines that are active.
 
-### `Work`
+#### `Work`
 
-`Work` is a class that specializes in making multithreading management within C# 4 easier.
+`Work` is a [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) that specializes in making multithreading management within C# 4 easier.
 
 Multithreading will allow you to run complicated code without freezing the game by bottlenecking the main thread.
 
-It accepts 0-5 types, with an expected return type for 1 or more types.
+It accepts 0-5 types, with an expected return type for `Work` [classes](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) with 1 or more types.
 
 First, create a new instance of `Work`. Pass in the method, as well as a boolean for whether it should skip out on running the thread if it is already running, and the maximum number of threads that this variable can use. (It will wait until the other threads finish before taking them up)
 
@@ -97,11 +100,13 @@ private int Increment(int amount)
 }
 ```
 
-## Methods
+### Methods
+---
 
 To start it, you have to `yield return` the `Start()` method, meaning that this must be done in an [IEnumerator](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator?view=net-5.0), this is because it allows us to wait until the thread is ready, and for the output to be ready as well.
 
 ### `Start()`
+---
 
 ```cs
 private IEnumerator StartAndWaitForThread()
@@ -111,7 +116,7 @@ private IEnumerator StartAndWaitForThread()
 }
 ```
 
-You can make it run asynchronous by starting a separate [Coroutine](https://docs.unity3d.com/2017.4/Documentation/Manual/Coroutines.html).
+You can make it run asynchronous from the main thread by starting a separate [Coroutine](https://docs.unity3d.com/2017.4/Documentation/Manual/Coroutines.html).
 
 ```cs
 private IEnumerator StartThreadAndContinue()
@@ -132,6 +137,7 @@ private IEnumerator StartAndWaitForThread()
 ```
 
 ### `Stop`
+---
 
 Stop will instantly stop the thread.
 
@@ -139,27 +145,25 @@ Stop will instantly stop the thread.
 _work.Stop();
 ```
 
-## Properties
+#### `IsRunning` (bool)
 
-### `IsRunning` (bool)
+Determines whether any thread in this [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) in running
 
-Determines whether any thread in this class in running
-
-### `AllowSimultaneousActive` (bool)
+#### `AllowSimultaneousActive` (bool)
 
 Determines whether it should skip on starting a thread if it doesn't allow multiple.
 
-### `MaximumThreadsActive` (uint)
+#### `MaximumThreadsActive` (uint)
 
-Determines the maximum number of threads it allows to be running at once within this class. This will make the class wait until `ThreadsActive` is strictly less than this value.
+Determines the maximum number of threads it allows to be running at once within this [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes). This will make the [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) wait until `ThreadsActive` is strictly less than this value.
 
-### `ThreadsActive` (uint)
-Counts the number of threads currently active within this class, and all of its overloads.
+#### `ThreadsActive` (uint)
+Counts the number of threads currently active within this [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes), and all of its overloads.
 
-### `Thread` ([Thread](https://docs.microsoft.com/en-us/dotnet/api/system.threading.thread?view=net-5.0))
+#### `Thread` ([Thread](https://docs.microsoft.com/en-us/dotnet/api/system.threading.thread?view=net-5.0))
 
-The thread of the class.
+The thread that this instance of `Work` uses.
 
-### `Result` (TResult)
+#### `Result` (TResult)
 
-The returned value of the thread.
+The returned value from the most recent thread.
