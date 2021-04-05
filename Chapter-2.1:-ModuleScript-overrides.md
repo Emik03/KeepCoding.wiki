@@ -1,4 +1,5 @@
 ### [`Start()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Start.html) and [`Awake()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html)
+---
 
 The first method that gets called on a [MonoBehaviour](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html) is the [`Awake()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html) method.
 Because `ModuleScript` uses [`Awake()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html), it means that in most cases, you want to use [`Start()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Start.html) as your initialization method.
@@ -20,6 +21,7 @@ private new void Awake()
 ```
 
 ### `OnActivate()`
+---
 
 `OnActivate()` is a method that is automatically assigned on the `OnActivate` event, meaning that you simply have to override the method for it to be called, without assigning it yourself.
 
@@ -33,6 +35,7 @@ protected override void OnActivate()
 Don't get intimidated by the special keywords! `protected` is simply the accessibility needed to go from `ModuleScript` to your module, while `override` means that you want to replace a method from `ModuleScript`.
 
 ### `OnTimerTick()`
+---
 
 `OnTimerTick()` is a method that will run whenever the total amount of seconds left on the timer change. If you do use this override remember to add `KMBombInfo` as a [component](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html) as your module script [component](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html).
 
