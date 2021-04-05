@@ -16,7 +16,7 @@ Now we have established 2 ways to do the same thing, either assign the event wit
 
 ### `OnTimerTick()`
 
-`OnTimerTick()` is a method that will run whenever the total amount of seconds left on the timer change. If you do use this override remember to add `KMBombInfo` as a component on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html) as your module script component. You do not need to create a public field of it though, as it uses a cached `GetComponent<KMBombInfo>()` to find it.
+`OnTimerTick()` is a method that will run whenever the total amount of seconds left on the timer change. If you do use this override remember to add `KMBombInfo` as a component on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html) as your module script component.
 
 In order to get the amount of time left, you simply get the property `TimeLeft`.
 
