@@ -1,5 +1,5 @@
 Using this library, there are 2 types of scripts you'll be making as part of the module-creation process.
-Both classes that you are deriving from are still MonoBehaviours, which means that both script files should be added as components to your module.
+Both classes that you are deriving from are still [MonoBehaviours](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html), which means that both script files should be added as [components](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) to your module.
 
 ### `ModuleScript`
 
@@ -18,9 +18,6 @@ public class ExampleModuleScript : ModuleScript
 
 The second one is for Twitch Plays support, which will be deriving the `TPScript` class.
 
-You will receive errors about missing overrides, simply hover over the class file, press **CTRL+PERIOD** and apply the missing methods.
-You need to also specify the type of the module's script. This is needed because the script file as well as your implementation needs a reference to the original module, which can be accessed using the `Module` property.
-
 ```cs
 using KeepCodingAndNobodyExplodes;
 
@@ -28,16 +25,10 @@ public class ExampleModuleTPScript : TPScript<ExampleModuleScript>
 {
     protected override IEnumerator ProcessTwitchCommand(string command)
     {
-        /* 
-            "Module" exists as part of the TPScript.
-            Because our module derives from TPScript, we can access the Log and Solve method.
-        */
-        Module.Log("User has typed " + command);
     }
 
     protected override IEnumerator TwitchHandleForcedSolve()
     {
-        Module.Solve("TwitchPlays has declared an auto-solve.");
     }
 }
 ```
@@ -52,7 +43,7 @@ In all of the following methods, you can optionally explicitly allow null to be 
 
 ### `Get<T>()`
 
-`Get<T>()` is a method that will return the data type requested, acting as a `GetComponent<T>()`. The major difference here is that calling this method repeatedly is not inefficient because it will cache the result in a `Dictionary<Type, Component[]>`. It will still cache every instance of the data type, but only return the first one found.
+`Get<T>()` is a method that will return the data type requested, acting as a `[GetComponent<T>()](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.GetComponent.html)`. The major difference here is that calling this method repeatedly is not inefficient because it will cache the result in a `[Dictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=net-5.0)<[Type](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=net-5.0), [Component[]](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html)>`. It will still cache every instance of the data type, but only return the first one found.
 
 ```cs
 // This will get the main module selectable.
@@ -64,7 +55,7 @@ var sameSelectable = Get<KMSelectable>();
 
 ### `GetAll<T>()`
 
-`GetAll<T>()` does the same thing but it grabs all components on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html), use this whenever you have multiple components that you wish to grab.
+`GetAll<T>()` does the same thing but it grabs all [components](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html), use this whenever you have multiple [https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html]() that you wish to grab.
 
 ```cs
 // This will get every instance of type "KMAudio" from the current GameObject.
@@ -73,11 +64,11 @@ var audio = GetAll<KMAudio>(allowNull: true);
 
 ### `Cache<T>()`
 
-`Cache<T>()` is the method that is being called by `Get<T>()` and `GetAll<T>()`, where you need to specify a method to call for caching. This method should be used whenever you need to cache the returned values of expensive methods that return `Component[]`.
+`Cache<T>()` is the method that is being called by `Get<T>()` and `GetAll<T>()`, where you need to specify a method to call for caching. This method should be used whenever you need to cache the returned values of expensive methods that return `[Component[]](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html)`.
 
 ```cs
 // This will get every instance of type "Renderer" from the game object's children.
 var audio = Cache<Renderer>(GetComponentsInChildren, allowNull: true);
 ```
 
-**WARNING:** When using `GetAll<T>()` or `Cache<T>()`, do not assume order! If you need an array of components in a specific order, use public fields instead!
+**WARNING:** When using `GetAll<T>()` or `Cache<T>()`, do not assume order! If you need an [array](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/) of [components](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) in a specific order, use public fields instead!
