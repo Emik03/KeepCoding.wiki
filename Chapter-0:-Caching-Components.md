@@ -1,5 +1,7 @@
 One of the most important parts about this library is understanding how it is able to access other data types.
 
+The following 3 methods are called repeatedly within `ModuleScript`, allowing it to access data without you needing to explicitly type any. In this Wiki, whenever you see that it "requires" a certain data type, you do not need to declare it as a public field, or pass it in anywhere unless otherwise stated.
+
 As part of the goal to cut down on writing repetitive things, public fields that are attached to the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html) can be accessed through this script very easily with either `Get<T>()` or `GetAll<T>()`.
 
 In all of the following methods, you can optionally explicitly allow null to be the return type with the `allowNull` argument as by default it will throw an error.
