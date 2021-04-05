@@ -19,9 +19,8 @@ private new void Awake()
 }
 ```
 
-`ModuleScript` has 2 virtual methods that allow to be overriden, `OnActivate`, and `OnTimerTick`.
-
 ### `OnActivate()`
+
 `OnActivate()` is a method that is automatically assigned on the `OnActivate` event, meaning that you simply have to override the method for it to be called, without assigning it yourself.
 
 ```cs
