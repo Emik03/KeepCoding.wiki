@@ -86,6 +86,12 @@ private void AlarmClockChangeHandler(bool b)
 }
 ```
 
+`KMBombModule` and `KMNeedyModule` both use the native `Assign()` function from `ModuleScript`, this is because under `ModuleScript`, both regular and needy modules are treated the same. This is why there is only 1 `OnActivate` event, even though there are 2 different `OnActivate` events.
+
+```cs
+Assign(onActivate: () => Debug.Log("The lights have turned on, and the timer is now ticking."));
+```
+
 Lastly, if you have any of your own delegates in need of assignment, you can use the extension method `Set<T>()`.
 The reason to use this method as oppose to applying it directly is because it can cast the delegate to be compatible with the other delegate so long as they match signature, which means same parameter and return type.
 
