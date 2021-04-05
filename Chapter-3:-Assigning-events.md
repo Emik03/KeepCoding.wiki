@@ -94,6 +94,8 @@ private void AlarmClockChangeHandler(bool b)
 Assign(onActivate: () => Debug.Log("The lights have turned on, and the timer is now ticking."));
 ```
 
+### `Set<T>()`
+
 Lastly, if you have any of your own delegates in need of assignment, you can use the extension method `Set<T>()`.
 The reason to use this method as oppose to applying it directly is because it can cast the delegate to be compatible with the other delegate so long as they match signature, which means same parameter and return type.
 
@@ -108,4 +110,13 @@ private void Start()
 
     action.Set(ref Delegate);
 }
+```
+
+### `Cast<T>()`
+
+You can also access the method that casts the delegate directly.
+
+```cs
+Action action = () => Debug.Log("This can turn into MyDelegate.");
+MyDelegate myDelegate = Cast<MyDelegate>(action);
 ```
