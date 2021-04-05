@@ -2,7 +2,7 @@
 
 `Tuple` is a type with 4 overloads, containing 1-4 types.
 
-You can create a tuple by utilizing the constructor.
+You can create a tuple by utilizing the [constructor](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/constructors).
 
 ```cs
 int a = 2;
@@ -33,7 +33,7 @@ if (tuple == a.ToTuple(b))
 }
 ```
 
-You can return all items as an array.
+You can return all items as an [array](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/).
 
 ```cs
 object[] items = tuple.ToArray;
@@ -53,9 +53,9 @@ Debug.Log(tuple.ToString()); // "someText 60"
 
 ### `BigInteger`
 
-`BigInteger` is a data type that can store numbers far larger than long or ulong by using an internal array to store the values.
+`BigInteger` is a data type that can store numbers far larger than long or ulong by using an internal [array](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/) to store the values.
 
-You can create a `BigInteger` from its constructor, which allows numbers, strings, and arrays.
+You can create a `BigInteger` from its [constructor](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/constructors), which allows numbers, strings, and [arrays](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/).
 
 ```cs
 var bigInteger = new BigInteger(123456789);
@@ -71,7 +71,7 @@ bigInteger = "-987654321";
 bigInteger = new[] { -1, 2, 3, 4, 5, 6, 7, 8, 9, 8, 7, 6, 5, 4, 3, 2, 1 };
 ```
 
-You can explicitly cast BigInteger to a number, however this will throw an exception if the BigInteger cannot be casted.
+You can explicitly cast BigInteger to a number, however this will throw an exception if the BigInteger cannot be casted if it exceeds past the minimum or maximum value of the type.
 
 ```cs
 int i = (int)bigInteger;
@@ -120,13 +120,13 @@ i = bigInteger.GetLowerBound;
 i = bigInteger.GetUpperBound;
 ```
 
-You can return the array if .ToString() cannot (when it exceeds 2048 digits).
-It will be a copy, and not referenced to the `BigInteger`.
+You can return the [array](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/) in the event that `ToString()` cannot (when it exceeds 2048 digits).
+It will be a copy, and not referenced to the original `BigInteger`.
 ```cs
 sbyte[] arr = bigInteger.Value;
 ```
 
-You can index into `BigInteger`s, which treats it like an array.
+You can index into a `BigInteger`, which treats it like an [array](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/).
 ```cs
 i = ++bigInteger[2];
 ```
