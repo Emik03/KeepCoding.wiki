@@ -2,6 +2,7 @@ Using this library, there are 2 types of scripts you'll be making as part of the
 Both classes that you are deriving from are still [MonoBehaviours](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html), which means that both script files should be added as [components](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) to your module.
 
 ### `ModuleScript`
+---
 
 The first one is the module itself, which will be deriving the `ModuleScript` class.
 
@@ -15,6 +16,7 @@ public class ExampleModuleScript : ModuleScript
 ```
 
 ### `TPScript`
+---
 
 The second one is for Twitch Plays support, which will be deriving the `TPScript` class.
 
@@ -42,6 +44,7 @@ As part of the goal to cut down on writing repetitive things, public fields that
 In all of the following methods, you can optionally explicitly allow null to be the return type with the `allowNull` argument as by default it will throw an error.
 
 ### `Get<T>()`
+---
 
 `Get<T>()` is a method that will return the data type requested, acting as a `[GetComponent<T>()](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.GetComponent.html)`. The major difference here is that calling this method repeatedly is not inefficient because it will cache the result in a `[Dictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=net-5.0)<[Type](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=net-5.0), [Component[]](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html)>`. It will still cache every instance of the data type, but only return the first one found.
 
@@ -54,6 +57,7 @@ var sameSelectable = Get<KMSelectable>();
 ```
 
 ### `GetAll<T>()`
+---
 
 `GetAll<T>()` does the same thing but it grabs all [components](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html), use this whenever you have multiple [https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html]() that you wish to grab.
 
@@ -63,6 +67,7 @@ var audio = GetAll<KMAudio>(allowNull: true);
 ```
 
 ### `Cache<T>()`
+---
 
 `Cache<T>()` is the method that is being called by `Get<T>()` and `GetAll<T>()`, where you need to specify a method to call for caching. This method should be used whenever you need to cache the returned values of expensive methods that return `[Component[]](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html)`.
 
