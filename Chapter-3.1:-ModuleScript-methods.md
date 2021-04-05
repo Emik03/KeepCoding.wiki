@@ -1,7 +1,7 @@
 `ModuleScript` grants you access to a bunch of methods essential for module-creation.
 
 ### `ButtonEffect`
-`ButtonEffect()` is a basic button feedback method that assignings transforms to the selectable automatically.
+`ButtonEffect()` is a basic button feedback method that assigns transforms to the selectable automatically.
 It also allows you to play multiple sounds at the same time on one line, both custom and game sounds.
 
 ```cs
