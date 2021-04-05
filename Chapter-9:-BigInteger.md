@@ -29,8 +29,8 @@ You can determine equality and comparison.
 
 ```cs
 bool b = (bigInteger)2 != bigInteger(-2);
-b = (bigInteger)2 > bigInteger(-2);
-b = (bigInteger)2 >= bigInteger(-2);
+b = (bigInteger)2 > (bigInteger)-2;
+b = (bigInteger)2 >= (bigInteger)-2);
 ```
 
 You can add, subtract, multiply, divide, and modulo.
@@ -63,8 +63,8 @@ You can determine the length, upperbound, lowerbound, and whether or not it is n
 ```cs
 b = bigInteger.IsNegative;
 i = bigInteger.Length;
-i = bigInteger.LowerBound();
-i = bigInteger.UpperBound();
+i = bigInteger.GetLowerBound;
+i = bigInteger.GetUpperBound;
 ```
 
 You can return the array if .ToString() cannot (when it exceeds 2048 digits).
