@@ -28,8 +28,9 @@ Auto-assigned from events `OnNeedyActivation` (true) and `OnNeedyDeactivation` (
 
 #### `ModuleId` (int)
 
-Returns the current ID number of the module, which is the amount of times the module has been instantiated.
-This makes each instantiation unique, and makes them differentiable in logging.
+Returns the current ID number of the module, which is the amount of times the module has been [instantiated](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html).
+
+This makes each [instantiation's](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html) ID unique, making them differentiable in logging.
 
 #### `TimeLeft` (int)
 
