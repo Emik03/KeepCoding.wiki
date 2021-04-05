@@ -88,7 +88,7 @@ private void AlarmClockChangeHandler(bool b)
 }
 ```
 
-`KMBombModule` and `KMNeedyModule` both use the native `Assign()` function from `ModuleScript`, this is because under `ModuleScript`, both regular and needy modules are treated the same. This is why there is only 1 `OnActivate` event, even though there are 2 different `OnActivate` events.
+`KMBombModule` and `KMNeedyModule` both use the native `Assign()` function from `ModuleScript`, this is because under `ModuleScript`, both regular and needy modules are treated the same. This is why there is only 1 `OnActivate` event, even though there are 2 different `OnActivate` events in the KMFramework.
 
 ```cs
 Assign(onActivate: () => Debug.Log("The lights have turned on, and the timer is now ticking."));
