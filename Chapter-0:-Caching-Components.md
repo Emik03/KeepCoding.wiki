@@ -38,4 +38,4 @@ Equivalent to `GetComponents<T>()`.
 var audio = Cache<Renderer>(GetComponentsInChildren, allowNull: true);
 ```
 
-**WARNING:** When using GetAll<T>() or Cache<T>(), do not assume order! If you need an array of components in a specific order, use public fields!
+**WARNING:** When using `GetAll<T>()` or `Cache<T>()`, do not assume order! If you need an array of components in a specific order, use public fields!
