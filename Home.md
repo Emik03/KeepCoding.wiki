@@ -1,3 +1,6 @@
+### Greetings!
+---
+
 Welcome to the Wiki! The following articles should teach you most of the important things that this library offers.
 
 To use the code from the library, you need to access the [namespace](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/namespaces/) from your [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes):
