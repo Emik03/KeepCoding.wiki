@@ -69,7 +69,7 @@ Log(a, LogType.Error);
 Log("Test", "1", "2", "3");
 ```
 
-You can also use .Form() to pass in variables.
+You can also use `.Form()` to pass in variables.
 
 ```cs
 Log("The sequence is {0}, making the answer {1}.".Form(a, a.Sum());
