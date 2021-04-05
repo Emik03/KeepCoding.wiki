@@ -13,7 +13,7 @@ try
 }
 catch (FileNotFoundException e)
 {
-    Solve("The module failed to load the library, so therefore the only choice is to force a solve: {0}".Form(e));
+    Solve("The module failed to load the library, so therefore the only choice is to force a solve: {0}".Form(e.Message));
 }
 ```
 
