@@ -1,6 +1,6 @@
 `ModuleScript` grants you access to a bunch of methods essential for module-creation.
 
-### ButtonEffect
+### `ButtonEffect`
 `ButtonEffect()` is a basic button feedback method that assignings transforms to the selectable automatically.
 It also allows you to play multiple sounds at the same time on one line, both custom and game sounds.
 
@@ -8,7 +8,7 @@ It also allows you to play multiple sounds at the same time on one line, both cu
 ButtonEffect(Selectable, 1, "ButtonPress", KMSoundOverride.SoundEffect.ButtonPress);
 ```
 
-### Dump
+### `Dump`
 `Dump()` is the ultimate debugging tool which will log the variables inside. It attempts to deconstruct the data automatically.
 
 The log will always be a warning, and this is to remind the user to remove it, as well as the ability to include/exclude by clicking on the logging icons in Unity.
@@ -42,7 +42,7 @@ You can also make it output the values of each field/property using the same met
 Dump(true);
 ```
 
-### Solve
+### `Solve`
 
 Solves the module. Use this when the user has finished the module. You can pass in a string to log something.
 
@@ -50,7 +50,7 @@ Solves the module. Use this when the user has finished the module. You can pass 
 Solve("Module solved!");
 ```
 
-### Strike
+### `Strike`
 
 Strikes the module. Use this when the user makes a mistake. You can pass in a string to log something.
 
@@ -58,7 +58,7 @@ Strikes the module. Use this when the user makes a mistake. You can pass in a st
 Strike("Strike because of X!");
 ```
 
-### Log
+### `Log`
 
 Logs a message, you can specify what kind of logging you wish to have, or pass in multiple strings to log multiple individually.
 
@@ -75,7 +75,7 @@ You can also use .Form() to pass in variables.
 Log("The sequence is {0}, making the answer {1}.".Form(a, a.Sum());
 ```
 
-### PlaySound
+### `PlaySound`
 
 `PlaySound` allows you to play multiple game/custom sounds. It requires `KMAudio` to be on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html).
 
