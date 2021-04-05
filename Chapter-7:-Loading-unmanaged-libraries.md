@@ -21,6 +21,7 @@ catch (FileNotFoundException e)
 ```
 
 ### File hierarchy
+---
 
 From there, you must follow a file structure inside of your mod:
 - YourModName
