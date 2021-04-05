@@ -2,7 +2,7 @@
 
 `Routine` is a container for Coroutines. There can be anywhere from 0 to 4 arguments.
 
-The constructor makes you pass in the [`Enumerator`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator?view=net-5.0) you want to run, as well as the [`MonoBehaviour`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html) to run it from.
+The constructor makes you pass in the [`IEnumerator`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator?view=net-5.0) you want to run, as well as the [`MonoBehaviour`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html) to run it from.
 
 ```cs
 private Routine<int> _routine;
