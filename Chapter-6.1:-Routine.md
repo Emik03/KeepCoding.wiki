@@ -18,6 +18,8 @@ private IEnumerator Test(int i)
 }
 ```
 
+Notice the `this` keyword, which comes from the fact that we require an instance of a `MonoBehaviour`, in which if you're coding from `ModuleScript` will simply be itself. However, if you use a class that doesn't inherit from `MonoBehaviour` (including the base classes) then using `this` will not work because it isn't a `MonoBehaviour`.
+
 ## Methods
 
 To start it, you can simply use the `Start()` method.
