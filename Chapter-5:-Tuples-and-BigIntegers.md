@@ -120,6 +120,11 @@ i = bigInteger.GetLowerBound;
 i = bigInteger.GetUpperBound;
 ```
 
+You can `ToString()` it.
+
+```cs
+string str = bigInteger.ToString();
+
 You can return the [array](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/) in the event that `ToString()` cannot (when it exceeds 2048 digits).
 It will be a copy, and not referenced to the original `BigInteger`.
 ```cs
