@@ -1,3 +1,5 @@
+### `Assign()`
+
 The most common action done in Start is to assign events to your fields.
 The new way of assigning events is to call `Assign()` and add [Actions](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=net-5.0) for each argument.
 
