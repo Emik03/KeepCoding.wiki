@@ -28,15 +28,15 @@ public class ExampleModuleTPScript : TPScript<ExampleModuleScript>
 {
     protected override IEnumerator ProcessTwitchCommand(string command)
     {
+        /* 
+            "Module" exists as part of the TPScript.
+            Because our module derives from TPScript, we can access the Log and Solve method.
+        */
         Module.Log("User has typed " + command);
     }
 
     protected override IEnumerator TwitchHandleForcedSolve()
     {
-        /* 
-            "Module" exists as part of the TPScript.
-            Because our module derives from TPScript, we can access the Solve method.
-        */
         Module.Solve("TwitchPlays has declared an auto-solve.");
     }
 }
