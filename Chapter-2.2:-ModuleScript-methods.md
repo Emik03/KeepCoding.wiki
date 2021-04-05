@@ -35,7 +35,7 @@ var v = Vector3.zero;
 Dump(true, () => v);
 ```
 
-Not specifying any lambda expressions will use reflection to capture every field and property on the current module.
+Not specifying any [lambda expressions](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions) will use reflection to capture every field and property on the current module.
 
 ```cs
 Dump();
@@ -77,11 +77,13 @@ Log(a, LogType.Error);
 Log("Test", "1", "2", "3");
 ```
 
-You can also use `.Form()` to pass in variables. This works for any string, not just inside `Log()`.
+You can also use `Helper`'s `.Form()` extension method to pass in variables to the string. 
 
 ```cs
 Log("The sequence is {0}, making the answer {1}.".Form(a, a.Sum());
 ```
+
+`Form()` works for any string, not just inside `Log()`.
 
 ### `PlaySound`
 ---
