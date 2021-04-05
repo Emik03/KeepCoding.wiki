@@ -81,7 +81,7 @@ ulong u = (ulong)bigInteger;
 You can determine equality and comparison.
 
 ```cs
-bool b = (bigInteger)2 != bigInteger(-2);
+bool b = (bigInteger)2 != (bigInteger)-2;
 b = (bigInteger)2 > (bigInteger)-2;
 b = (bigInteger)2 >= (bigInteger)-2);
 ```
