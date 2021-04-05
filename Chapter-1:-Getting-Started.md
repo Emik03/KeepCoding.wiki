@@ -62,26 +62,22 @@ var selectable = Get<KMSelectable>();
 var sameSelectable = Get<KMSelectable>();
 ```
 
-Equivalent to `GetComponent<T>()`.
-
 ### `GetAll<T>()`
 
 `GetAll<T>()` does the same thing but it grabs all components on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html), use this whenever you have multiple components that you wish to grab.
 
 ```cs
-// This will get every instance of "KMAudio" from the current GameObject.
+// This will get every instance of type "KMAudio" from the current GameObject.
 var audio = GetAll<KMAudio>(allowNull: true);
 ```
-
-Equivalent to `GetComponents<T>()`.
 
 ### `Cache<T>()`
 
 `Cache<T>()` is the method that is being called by `Get<T>()` and `GetAll<T>()`, where you need to specify a method to call for caching. This method should be used whenever you need to cache the returned values of expensive methods that return `Component[]`.
 
 ```cs
-// This will get every instance of "KMAudio" from the current GameObject.
+// This will get every instance of type "Renderer" from the game object's children.
 var audio = Cache<Renderer>(GetComponentsInChildren, allowNull: true);
 ```
 
-**WARNING:** When using `GetAll<T>()` or `Cache<T>()`, do not assume order! If you need an array of components in a specific order, use public fields!
+**WARNING:** When using `GetAll<T>()` or `Cache<T>()`, do not assume order! If you need an array of components in a specific order, use public fields instead!
