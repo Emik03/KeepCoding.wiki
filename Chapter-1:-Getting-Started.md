@@ -1,10 +1,10 @@
 Using this library, there are 2 types of scripts you'll be making as part of the module-creation process.
-Both classes that you are deriving from are still [MonoBehaviours](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html), which means that both script files should be added as [components](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) to your module.
+Both [classes](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) that you are deriving from are still [MonoBehaviours](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.html), which means that both script files should be added as [components](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) to your module.
 
 ### `ModuleScript`
 ---
 
-The first one is the module itself, which will be deriving the `ModuleScript` class.
+The first one is the module itself, which will be deriving the `ModuleScript` [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes).
 
 ```cs
 using KeepCodingAndNobodyExplodes;
@@ -18,7 +18,7 @@ public class ExampleModuleScript : ModuleScript
 ### `TPScript`
 ---
 
-The second one is for Twitch Plays support, which will be deriving the `TPScript` class.
+The second one is for Twitch Plays support, which will be deriving the `TPScript` [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes).
 
 ```cs
 using KeepCodingAndNobodyExplodes;
