@@ -106,8 +106,8 @@ yield return Evaluate(b, Module.Selectable, AwardPoints(-1));
 
 You can also not include a right-hand side, which defaults to null.
 
-**NOTE:** Keep in mind that `yield return null;` means that the command is valid, but any additional null returns won't not do anything.
-
 ```cs
 yield return Evaluate(b, Module.Selectable);
 ```
+
+**NOTE:** Keep in mind that `yield return null;` means that the command is valid, but any additional null returns won't not do anything.
