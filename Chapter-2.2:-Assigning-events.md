@@ -54,7 +54,7 @@ Selectable.Assign(onInteract: Debug.Log("This selectable will act as a module.",
 OtherSelectable.Assign(onInteract: Debug.Log("This selectable will act as a button.", overrideBoolean: false);
 ```
 
-`KMSelectable[]` use an `Action<int>`, meaning that an integer needs to be passed as an argument. The integer passed in is the index from the array that triggered the array.
+`KMSelectable[]` use an `Action<int>`, meaning that an integer needs to be passed as an argument. The integer passed in is the index from the array that triggered the event.
 
 ```cs
 public KMSelectable[] Selectables;
