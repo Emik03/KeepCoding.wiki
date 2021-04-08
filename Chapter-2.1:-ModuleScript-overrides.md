@@ -14,7 +14,7 @@ private new void Awake()
 {
     /*
         This calls the Awake method from the base script.
-        Not calling it causes this script to ignore `ModuleScript`'s `Awake()`.
+        Not calling it causes this script to ignore ModuleScript's Awake().
     */
     base.Awake();
 }
