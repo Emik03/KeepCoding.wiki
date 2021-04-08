@@ -72,7 +72,7 @@ var audio = GetAll<KMAudio>(allowNull: true);
 ### `Cache<T>()`
 ---
 
-`Cache<T>()` is the method that is being called by `Get<T>()` and `GetAll<T>()`, where you need to specify a method to call for caching. This method should be used whenever you need to cache the returned values of expensive methods that return a [`Component`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) [array](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/).
+`Cache<T>()` is the method that is being called by `Get<T>()` and `GetAll<T>()`, where you need to specify a method to call for caching. This method should be used whenever you need to cache the returned values of expensive methods that return a [component](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) [array](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/arrays/).
 
 ```cs
 // This will get every instance of type "Renderer" from the game object's children.
