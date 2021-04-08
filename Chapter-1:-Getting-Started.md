@@ -62,7 +62,7 @@ var sameSelectable = Get<KMSelectable>();
 ### `GetAll<T>()`
 ---
 
-`GetAll<T>()` does the same thing but it grabs all [components](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html), use this whenever you have multiple [https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html]() that you wish to grab.
+`GetAll<T>()` does the same thing but it grabs all [components](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html), use this whenever you have multiple [components](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) that you wish to grab.
 
 ```cs
 // This will get every instance of type "KMAudio" from the current GameObject.
