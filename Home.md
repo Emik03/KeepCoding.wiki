@@ -8,14 +8,13 @@ To use the code from the library, you need to access the [namespace](https://doc
 using KeepCodingAndNobodyExplodes;
 ```
 
-Read about the various features by selecting the respective category on the table of contents from the right.
+The chapters are split based on the category:
+Chapter 1 talks about the core parts of the library.
+Chapter 2 introduces all MonoBehaviour scripts.
+Chapter 3 introduces all instanced classes.
+Chapter 4 introduces all static classes.
+Chapter 5 talks about how to do more specific actions.
 
-Before diving in, note that `ArrayHelper`, `Helper`, and `StructHelper` are [classes](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) for extension methods, and the documentation for them is within the XML documentation.
-
-- `ArrayHelper` takes everything from the [`Array`](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=net-5.0) data type and turns its static methods into extension methods, and replacing void methods with returning the original [array](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=net-5.0), which also means that you can nest multiple actions into one.
-
-- `Helper` has extension methods that offer common things done in modules, such as base conversion, and expanding the functionality of [`IEnumerable`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=net-5.0)s.
-
-- `StructHelper` has extension methods that allow you to modify and return `Color` and `Vector` structs, replacing only the values you put in.
+Before diving in, remember that the XML documentation provides more specific detail to each method and property, so be sure to read those!
 
 You can access it by typing either [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) name and then `CTRL+LEFT CLICK` on the [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) file to go to its metadata. You can click on the plus icon to view more information about each method.
