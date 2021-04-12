@@ -49,6 +49,7 @@ protected override void OnTimerTick()
 ```
 
 ### Methods
+---
 
 `ModuleScript` grants you access to a bunch of methods essential for module-creation.
 
