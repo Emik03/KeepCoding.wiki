@@ -6,22 +6,22 @@
 ### Properties
 ---
 
-#### `Id`
+#### `Id` (string)
 Contains the ID of the mod, not to be mistaken with `ModuleScript.ModuleId`.
 
-#### `Title`
+#### `Title` (string)
 Contains the title of the mod.
 
-#### `Author`
+#### `Author` (string)
 Contains the author of the mod.
 
-#### `Description`
+#### `Description` (string)
 Contains the description of the mod.
 
-#### `Version`
+#### `Version` (string)
 Contains the current version of the mod.
 
-#### `UnityVersion`
+#### `UnityVersion` (string)
 Contains the current unity version of the mod.
 
 ### Methods
