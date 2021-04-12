@@ -9,11 +9,11 @@ using KeepCodingAndNobodyExplodes;
 ```
 
 The chapters are split based on the category:
-Chapter 1 talks about the core parts of the library.
-Chapter 2 introduces all MonoBehaviour scripts.
-Chapter 3 introduces all instanced classes.
-Chapter 4 introduces all static classes.
-Chapter 5 talks about how to do more specific actions.
+1. Talks about the core parts of the library.
+2. Introduces all MonoBehaviour scripts.
+3. Introduces all instanced classes.
+4. Introduces all static classes.
+5. Talks about how to do more specific actions.
 
 Before diving in, remember that the XML documentation provides more specific detail to each method and property, so be sure to read those!
 
