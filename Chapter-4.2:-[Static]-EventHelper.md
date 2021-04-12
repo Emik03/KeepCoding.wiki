@@ -3,8 +3,10 @@
 
 `EventHelper` simplifies setting events and delegates, especially regarding the `KMFramework` data types.
 
-#### `Assign()`
+### Methods
 ---
+
+#### `Assign()`
 
 The most common action done in [`Start()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Start.html) is to assign events to your fields.
 The new way of assigning events is to call `Assign()` and add [actions](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=net-5.0) for each argument.
@@ -105,7 +107,6 @@ Assign(onActivate: () => Debug.Log("The lights have turned on, and the timer is 
 ```
 
 #### `Set<T>()`
----
 
 If you have any of your own [delegates](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/) in need of assignment, you can use the extension method `Set<T>()` from `EventHelper`.
 The reason to use this method as oppose to applying it directly is because it can cast the [delegate](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/) to be compatible with the other [delegate](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/) so long as they match signature, which means same parameter and return type.
@@ -124,7 +125,6 @@ private void Start()
 ```
 
 #### `Cast<T>()`
----
 
 You can also access the method that casts the [delegate](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/) directly.
 
