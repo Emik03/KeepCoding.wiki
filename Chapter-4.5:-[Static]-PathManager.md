@@ -12,8 +12,8 @@ To get the directory of a mod, simply type the Id of the mod you wish to grab.
 To get itself, you can use the public field `ModBundleName`.
 
 ```cs
-var selfPath = PathManager.GetPath(ModBundleName);
-var otherPath = PathManager.GetPath("EmikModules");
+string selfPath = PathManager.GetPath(ModBundleName);
+string otherPath = PathManager.GetPath("EmikModules");
 ```
 
 This will throw an exception if the module cannot be found however.
