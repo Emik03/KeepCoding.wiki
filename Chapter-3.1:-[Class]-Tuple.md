@@ -24,6 +24,16 @@ Debug.Log(tuple.Item2); // Read
 tuple.Item1++; // Write
 ```
 
+Any tuple type will inherit from tuples with a lower amount of generic parameters. 
+
+This means that `Tuple<T1, T2, T3, T4>` inherits from `Tuple<T1, T2, T3>` inherits from `Tuple<T1, T2>` inherits from `Tuple<T1>` inherits from `Tuple`.
+
+You can use this to your advantage by casting a tuple to a lower type.
+
+```cs
+(Tuple<int>)tuple // Tuple of size 1 containing only the number.
+```
+
 You can compare tuples directly, which compares the items individually.
 
 ```cs
