@@ -179,6 +179,12 @@ Using these tools can save you a lot of trouble of what variables currently are.
 
 `ModuleScript` also grants you access to a bunch of properties essential for module-creation.
 
+#### `TimeModeActive`, `TwitchPlaysActive`, `TwitchPlaysSkipTimeAllowed`, `TwitchShouldCancelCommand`, `ZenModeActive` (bool)
+
+These values are set by the Twitch Plays mod using reflection.
+
+For more information about them, refer to [this](https://github.com/samfundev/KtaneTwitchPlays/wiki/External-Mod-Module-Support#additional-implementation-tasks) repository.
+
 #### `IsActive` (bool)
 
 Returns whether lights are on.
