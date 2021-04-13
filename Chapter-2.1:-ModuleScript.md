@@ -237,7 +237,7 @@ A public field which contains the entire mod's ID. Not to be mistaken with the m
 
 This is necessary to be able to obtain anything from the `PathManager` class.
 
-#### `Version`
+#### `Version` (string)
 
 Returns the version number, obtained from finding and parsing modInfo.json, which is a file that comes with every mod.
 
