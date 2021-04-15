@@ -81,6 +81,13 @@ You can also use an array and pass in indices.
 var a = new[] { 2, 3 }.Call((i, j) => Debug.Log(i + j)); // Logs 2 then 4
 ```
 
+#### `Mutate<TInput, TOutput>()`
+Allows you to modify and return any variable with an anonymous function.
+
+```cs
+int i = true.Mutate(b => b ? 1 : 0);
+```
+
 #### `ElementAtWrap<T>()`
 Returns the element of an array, allowing the index to wrap around.
 
@@ -204,6 +211,9 @@ Returns only elements that are repeated more than once.
 
 #### `GetValues<T>()`
 Returns all values from an enum as an array.
+
+#### `NullCheck<T>()`
+Checks for null of the argument provided, and will throw on null a [`NullReferenceException`](https://docs.microsoft.com/en-us/dotnet/api/system.nullreferenceexception?view=net-5.0), or a `NullIteratorException` if the argument `isArray` is set to true.
 
 #### `ToTuple()`
 Returns a tuple containing the values specified.
