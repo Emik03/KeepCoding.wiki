@@ -9,6 +9,20 @@ You can create one by using its constructor.
 var container = new ModuleContainer(Get<KMBombModule>(), Get<KMNeedyModule>());
 ```
 
+You can implicitly cast `KMBombModule` and `KMNeedyModule` into this type, which will simply create a new instance of the class.
+
+```cs
+ModuleContainer container = Get<KMBombModule>();
+container = Get<KMNeedyModule>();
+```
+
+You can explicitly cast this class to `KMBombModule` and `KMNeedyModule`, which will simply return the property in which its stored.
+
+```cs
+var regular = (KMBombModule)container;
+var needy = (KMNeedyModule)container;
+```
+
 ### Properties
 ---
 
