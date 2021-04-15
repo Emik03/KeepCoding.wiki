@@ -7,6 +7,17 @@ This class uses UnityEngine's [`AudioSource`](https://docs.unity3d.com/2017.4/Do
 
 Since this is a MonoBehaviour, add this as a component to your prefab. You will have multiple public fields.
 
+You can explicitly cast a `DynamicAudio` as an [`AudioSource`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/AudioSource.html), which simply retrieves the [`AudioSource`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/AudioSource.html) property.
+
+```cs
+public DynamicAudio DynamicAudio;
+
+private void Start()
+{
+    var audioSource = (AudioSource)DynamicAudio;
+}
+```
+
 ### Fields
 ---
 
