@@ -24,6 +24,9 @@ Contains the current version of the mod.
 #### `UnityVersion` (string)
 Contains the current unity version of the mod.
 
+#### Values (Dictionary<string, string>)
+Contains a dictionary where the keys are all of the variable's names within this class, and the values are the values of each of those key's variables.
+
 ### Methods
 ---
 
