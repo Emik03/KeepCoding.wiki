@@ -6,6 +6,14 @@
 ### Methods
 ---
 
+#### `StopSound()`
+You can take an array of `KMAudioRef` and stop every element on the array without writing an iterator.
+
+```cs
+var sounds = new KMAudioRef[2];
+sounds.StopSound();
+```
+
 #### `Assign()`
 
 The most common action done in [`Start()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Start.html) is to assign events to your fields.
