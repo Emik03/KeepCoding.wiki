@@ -113,6 +113,21 @@ The method accepts 1 of 2 data types, `string` will play a custom sound named af
 PlaySound("CustomSound1", KMSoundOverride.SoundEffect.ButtonPress, "CustomSound2");
 ```
 
+It will also return an [array](https://docs.microsoft.com/en-us/dotnet/api/system.array?view=net-5.0) of `Sound`, which is the instance for every sound played, and also includes `KMAudioRef`. This allows you to stop the sounds that have started playing.
+
+```cs
+var sounds = PlaySound("CustomSound1", "CustomSound2");
+sounds.StopSound();
+```
+
+You can also specify sounds to loop.
+
+```cs
+PlaySound("CustomSound1", loop: true);
+```
+
+However, all sounds are required to be custom. An error is thrown if a default sound is used in a play sound call with looping enabled.
+
 ### `Dump` and `Call<T>`
 ---
 
@@ -248,6 +263,16 @@ This is necessary to be able to obtain anything from the `PathManager` class.
 Returns the version number, obtained from finding and parsing modInfo.json, which is a file that comes with every mod.
 
 Since this is meant to be used at runtime, calling this in the editor will simply return `Can't get Version Number in Editor`.
+
+#### `Sounds` (Sound[])
+
+Contains every sound played by the module with `PlaySound()`.
+
+You can easily mute the module by using the extension method to mute the property.
+
+```cs
+Sounds.StopSound();
+```
 
 #### `TimeModeActive`, `TwitchPlaysActive`, `TwitchPlaysSkipTimeAllowed`, `TwitchShouldCancelCommand`, `ZenModeActive` (bool)
 
