@@ -25,6 +25,41 @@ var selfModInfo = PathManager.GetModInfo(ModBundleName);
 var otherModInfo = PathManager.GetModInfo("EmikModules");
 ```
 
+### Loading video clips
+---
+
+In order to get video clips to show up in the game, you first need to create a bundle file.
+
+Simply assign your videos a tag, except instead of mod.bundle, it should be something else.
+
+Then, go into the AssetBundler and be sure to include your bundle as a valid file alongside `mod.bundle`.
+
+From there, you can call the method, this requires the name of your assembly, and the name of the bundle file.
+
+```cs
+PathManager.LoadVideoClips(ModBundleName, "myBundleName");
+```
+
+This returns an IEnumerator, the last of which will contain the video files.
+
+A basic way of grabbing them could be along the lines of:
+
+```cs
+VideoClip[] clips = new VideoClip[0];
+
+var enumerator = KeepCoding.v13.PathManager.LoadVideoClips("EmikModules", "hex");
+
+while (enumerator.MoveNext())
+{
+    if (enumerator.Current.GetType() == typeof(VideoClip[]))
+    {
+        clips = (VideoClip[])enumerator.Current;
+    }
+}
+```
+
+Bare in mind that the game may lag since it won't be running the [`IEnumerator`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator?view=net-5.0) asynchronously.
+
 ### Loading unmanaged libraries
 ---
 
@@ -59,3 +94,8 @@ From there, you must follow a file structure inside of your mod:
             - libYourLibraryName.dll
         - libYourLibraryName.dylib
         - libYourLibraryName.so
+
+### Constants
+---
+
+`FileExtensionBundle`, `FileExtensionLinux`, `FileExtensionMacOS`, `FileExtensionWindows`, and `FileFormat` are all used to assemble the file names.
