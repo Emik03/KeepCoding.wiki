@@ -226,7 +226,7 @@ Returns whether the module has been solved.
 
 It can only be assigned true by calling `Solve()`.
 
-#### `IsStrike` (bool)
+#### `HasStruck` (bool)
 
 Returns whether the module has struck.
 
