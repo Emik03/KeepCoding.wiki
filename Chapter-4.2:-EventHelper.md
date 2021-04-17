@@ -57,7 +57,7 @@ Selectable.Assign(onInteract: () => {
 });
 ```
 
-Another important thing about `KMSelectable` assigning is that the method has a special argument called `overrideBoolean`.
+Another important thing about `KMSelectable` assigning is that the method has a special argument called `overrideReturn`.
 
 `OnCancel` and `OnInteract` are special in that these events return a value, unlike any other event. In *KeepCodingAndNobodyExplodes*, these parameters are still an [`Action`](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=net-5.0) meaning that you are unable to specify the return type directly.
 
@@ -67,11 +67,11 @@ When you return true in these events, the selectable will act as a module, where
 
 By default it will ask whether or not the `KMSelectable` has children, if it does, the value returned will be `true`, and `false` otherwise.
 
-`overrideBoolean` will replace this check in instances where you need it, for example if you have a module where the only selectable is the module itself, it would make the module act as a button. Setting it to true would fix this.
+`overrideReturn` will replace this check in instances where you need it, for example if you have a module where the only selectable is the module itself, it would make the module act as a button. Setting it to true would fix this.
 
 ```cs
-Selectable.Assign(onInteract: Debug.Log("This selectable will act as a module.", overrideBoolean: true);
-OtherSelectable.Assign(onInteract: Debug.Log("This selectable will act as a button.", overrideBoolean: false);
+Selectable.Assign(overrideReturn: true, onInteract: Debug.Log("This selectable will act as a module.");
+OtherSelectable.Assign(overrideReturn: true, onInteract: Debug.Log("This selectable will act as a button.", overrideReturn: false);
 ```
 
 `KMSelectable[]` use an [`Action<int>`](https://docs.microsoft.com/en-us/dotnet/api/system.action-1?view=net-5.0), meaning that an integer needs to be passed as an argument. The integer passed in is the index from the array that triggered the event.
