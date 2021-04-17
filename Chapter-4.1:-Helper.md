@@ -81,11 +81,11 @@ You can also use an array and pass in indices.
 var a = new[] { 2, 3 }.Call((i, j) => Debug.Log(i + j)); // Logs 2 then 4
 ```
 
-#### `Mutate<TInput, TOutput>()`
+#### `Apply<TInput, TOutput>()`
 Allows you to modify and return any variable with an anonymous function.
 
 ```cs
-int i = true.Mutate(b => b ? 1 : 0);
+int i = true.Apply(b => b ? 1 : 0);
 ```
 
 #### `ElementAtWrap<T>()`
