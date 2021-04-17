@@ -51,7 +51,8 @@ Selectable.Assign(onInteract: () => InteractHandler(false));
 
 Selectable.Assign(onInteract: () => Debug.Log("Hello World!"));
 
-Selectable.Assign(onInteract: () => {
+Selectable.Assign(onInteract: () => 
+{
     DoOneThing();
     DoAnotherThing();
 });
