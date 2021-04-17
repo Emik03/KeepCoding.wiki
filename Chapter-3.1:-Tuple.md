@@ -55,6 +55,14 @@ You can index into the tuple, though you have to sacrifice a bit of type safety.
 tuple[1] *= 20;
 ```
 
+You can deconstruct a tuple.
+
+```cs
+int i;
+string s;
+tuple.Destruct(out i, out s);
+```
+
 Applying `ToString()` to Tuple will automatically concatenate all items, with the separation " ".
 
 ```cs
