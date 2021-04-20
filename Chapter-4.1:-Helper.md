@@ -214,6 +214,3 @@ Returns all values from an enum as an array.
 
 #### `NullCheck<T>()`
 Checks for null of the argument provided, and will throw on null a [`NullReferenceException`](https://docs.microsoft.com/en-us/dotnet/api/system.nullreferenceexception?view=net-5.0), or a `NullIteratorException` if the argument `isArray` is set to true.
-
-#### `ToTuple()`
-Returns a tuple containing the values specified.
