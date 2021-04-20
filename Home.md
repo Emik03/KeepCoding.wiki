@@ -5,7 +5,7 @@ Welcome to the Wiki! The following articles should teach you most of the importa
 
 To use the code from the library, you need to access the [namespace](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/namespaces/) from your [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes):
 ```cs
-using KeepCodingAndNobodyExplodes;
+using KeepCoding.v/*<NUMBER>*/;
 ```
 
 The chapters are split based on the category:
