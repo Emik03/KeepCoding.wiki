@@ -34,15 +34,15 @@ This means that the mod is stored from the workshop, which can be accessed from 
 ### Methods
 ---
 
-#### `GetDisabledModPaths`
+#### `GetDisabledModPaths()`
 
 Gets the disabled mod paths.
 
-#### `GetAllModPathsFromSource`
+#### `GetAllModPathsFromSource()`
 
 Gets all the mod paths that come from the region indicated by the provided `ModSourceEnum`.
 
-#### `GetEnabledModPaths`
+#### `GetEnabledModPaths()`
 
 Gets all the enabled mod paths that come from the region indicated by the provided `ModSourceEnum`.
 
