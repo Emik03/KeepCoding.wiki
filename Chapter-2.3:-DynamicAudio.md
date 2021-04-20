@@ -41,21 +41,21 @@ Returns the volume of the music if `IsMusicLayer` is true, and the volume of the
 ### Methods
 ---
 
-#### Play()
+#### `Play()`
 Plays a sound clip. You can use a string to point to its `AudioClips` field, or use any [`AudioClip`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/AudioClip.html) to play a sound.
 
 You can also optionally specify whether it can loop, the priority, the delay before it starts, the pitch, the time it should start playing in, and the volume.
 
-#### Fade()
+#### `Fade()`
 Fades the current volume to the new volume specified in the amount of time specified by modifying the `Volume` field.
 
 A Coroutine is used to scale its volume, if the coroutine is already playing and another `Fade()` is called, the coroutine will restart itself.
 
-#### Pause()
+#### `Pause()`
 Pauses the audio.
 
-#### Stop()
+#### `Stop()`
 Stops the audio.
 
-#### Unpause()
+#### `Unpause()`
 Unpauses the audio.
