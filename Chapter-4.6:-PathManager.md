@@ -94,8 +94,3 @@ From there, you must follow a file structure inside of your mod:
             - libYourLibraryName.dll
         - libYourLibraryName.dylib
         - libYourLibraryName.so
-
-### Constants
----
-
-`FileExtensionBundle`, `FileExtensionLinux`, `FileExtensionMacOS`, `FileExtensionWindows`, and `FileFormat` are all used to assemble the file names.
