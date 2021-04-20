@@ -1,4 +1,52 @@
-### `PlayerSettings`
+### `Game`
+---
+
+`Game` contains information that can be only accessed through the game.
+
+It contains nested classes for each part of the game it needs to access.
+
+Anything inside this class should not be run on Unity as this makes it search for the game's dll, causing many errors.
+
+### `ModSourceEnum` (nested enum)
+
+Contains information about the way that a mod is stored. This is a replica of the game's `ModSourceEnum`, with the only difference being that its implementation lies in this library, making it accessible and safe to use in the editor.
+
+### Constants
+---
+
+- Invalid (0)
+
+This means that the mod is invalid.
+
+- Local (1)
+
+This means that the mod is stored locally. Within the game's application there can be a `/mods` folder.
+
+- SteamWorkshop (2)
+
+This means that the mod is stored from the workshop, which can be accessed from steam's workshop folder.
+
+### `ModManager`
+---
+
+`ModManager` allows access into the game's mod path searching methods.
+
+### Methods
+---
+
+#### `GetDisabledModPaths`
+
+Gets the disabled mod paths.
+
+#### `GetAllModPathsFromSource`
+
+Gets all the mod paths that come from the region indicated by the provided `ModSourceEnum`.
+
+#### `GetEnabledModPaths`
+
+Gets all the enabled mod paths that come from the region indicated by the provided `ModSourceEnum`.
+
+### `PlayerSettings` (nested class)
 ---
 
 `PlayerSettings` return the current player settings of the game.
