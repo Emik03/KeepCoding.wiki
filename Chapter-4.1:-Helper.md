@@ -41,7 +41,7 @@ Takes any long value and converts it to a specified base, the specified base bei
 #### `Base()`
 Uses `BaseToLong` and `LongToBase` to convert any base from any other base.
 
-#### `NameOfVariable()`
+#### `NameOfVariable<T>()`
 Returns the name of the variable, or if it cannot be obtained, the value itself. This is used by the library in `Dump()`.
 
 You have to encapsulate the variable in a lambda expression, like so:
@@ -53,7 +53,7 @@ Helper.NameOfVariable(() => foo); // "foo"
 #### `Unwrap()`
 Deconstructs any object into smaller components. If `getVariables` is set to true, then it will use reflection to peek into its properties and fields.
 
-#### `GetAllValues()`
+#### `GetAllValues<T>()`
 Returns all fields and properties found within the object specified. This is used by the library in `Unwrap()`.
 
 #### `SetOrReplace<T>()`
@@ -138,6 +138,9 @@ Determines if the array is null, the index is out of range, or the index is poin
 #### `IsInRange()`
 Determines if the number is in range of the minimum and maximum.
 
+#### `IsIterator<T>()`
+Determines if the type of item is a [`string`](https://docs.microsoft.com/en-us/dotnet/api/system.string?view=net-5.0), [`IEnumerable`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerable?view=net-5.0), or [`IEnumerator`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator?view=net-5.0).
+
 #### `IsNullOrEmpty()`
 Determines if the array or string is null or empty.
 
@@ -188,7 +191,7 @@ Formats a string, shorthand for `string.Format()`.
 #### `ToOrdinal()`
 Converts a number to the ordinal equivalent.
 
-#### `UnwrapToString()`
+#### `UnwrapToString<T>()`
 Unwraps the object using `Unwrap()`, and conjoins the result into one string.
 
 #### `Flatten<T>()`
