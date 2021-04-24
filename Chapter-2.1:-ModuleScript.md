@@ -53,7 +53,7 @@ protected override void OnTimerTick()
 
 `ModuleScript` grants you access to a bunch of methods essential for module-creation.
 
-### `ButtonEffect`
+### `ButtonEffect()`
 ---
 
 `ButtonEffect()` is a basic button feedback method that assigns [transforms](https://docs.unity3d.com/ScriptReference/Transform.html) to the selectable automatically.
@@ -64,7 +64,7 @@ It also allows you to play multiple sounds at the same time on one line, both cu
 ButtonEffect(Selectable, 1, "ButtonPress", KMSoundOverride.SoundEffect.ButtonPress);
 ```
 
-### `Solve`
+### `Solve()`
 ---
 
 Solves the module. Use this when the user has finished the module. You can pass in a string to log something.
@@ -73,7 +73,7 @@ Solves the module. Use this when the user has finished the module. You can pass 
 Solve("Module solved!");
 ```
 
-### `Strike`
+### `Strike()`
 ---
 
 Strikes the module. Use this when the user makes a mistake. You can pass in a string to log something.
@@ -82,7 +82,7 @@ Strikes the module. Use this when the user makes a mistake. You can pass in a st
 Strike("Strike because of X!");
 ```
 
-### `Log`
+### `Log<T>()`
 ---
 
 Logs a message, you can specify what kind of logging you wish to have, or pass in multiple strings to log multiple individually.
@@ -102,7 +102,7 @@ Log("The sequence is {0}, making the answer {1}.".Form(a, a.Sum());
 
 `Form()` works for any string, not just inside `Log()`.
 
-### `PlaySound`
+### `PlaySound()`
 ---
 
 `PlaySound` allows you to play multiple game/custom sounds. It requires `KMAudio` to be on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html).
@@ -128,7 +128,7 @@ PlaySound("CustomSound1", loop: true);
 
 However, all sounds are required to be custom. An error is thrown if a default sound is used in a play sound call with looping enabled.
 
-### `Dump` and `Call<T>`
+### `Dump()` and `Call<T>()`
 ---
 
 `Dump()` is the ultimate debugging tool which will log the variables inside. It attempts to deconstruct the item(s) provided automatically.
