@@ -273,9 +273,3 @@ You can easily mute the module by using the extension method to mute the propert
 ```cs
 Sounds.StopSound();
 ```
-
-#### `TimeModeActive`, `TwitchPlaysActive`, `TwitchPlaysSkipTimeAllowed`, `TwitchShouldCancelCommand`, `ZenModeActive` (bool)
-
-These values are set by the Twitch Plays mod using reflection.
-
-For more information about them, refer to [this](https://github.com/samfundev/KtaneTwitchPlays/wiki/External-Mod-Module-Support#additional-implementation-tasks) repository.
