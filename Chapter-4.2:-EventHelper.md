@@ -141,3 +141,7 @@ You can also access the method that casts the [delegate](https://docs.microsoft.
 Action action = () => Debug.Log("This can turn into MyDelegate.");
 MyDelegate myDelegate = Cast<MyDelegate>(action);
 ```
+
+#### `CreateDelegate<T>()`
+
+[Delegate.CreateDelegate](https://docs.microsoft.com/en-us/dotnet/api/system.delegate.createdelegate?view=net-5.0) can be used as an extension method, and automatically casted as a type.
