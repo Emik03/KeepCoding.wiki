@@ -1,6 +1,6 @@
 For more information about Twitch Plays implementation, read [here](https://github.com/samfundev/KtaneTwitchPlays/wiki/External-Mod-Module-Support#advanced-implementation).
 
-### Implementing `TPScript`
+### `TPScript`
 ---
 
 To take advantage of the library's Twitch Plays base [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes), you first need to create a new [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes).
@@ -57,7 +57,7 @@ yield return Solve;
 yield return AwardPoints(2);
 ```
 
-### `IsMatch`
+### `IsMatch()`
 ---
 
 `IsMatch` is best used for checking parameters, and is a simplified [regex](https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex?view=net-5.0) check by including the common `RegexOptions.IgnoreCase | RegexOptions.CultureInvariant` and surrounding the regex with `^\s*`command`\s*$`.
@@ -78,7 +78,7 @@ if (IsMatch(split[0], press, lenient: false, options: RegexOptions.None))
 }
 ```
 
-### `OnInteractSequence`
+### `OnInteractSequence()`
 ---
 
 `OnInteractSequence` allows you to specify multiple button presses to be done in succession with a fixed delay between each input.
@@ -91,7 +91,7 @@ int[] buttonPresses = Enumerable.Range(0, 10).ToArray();
 yield return OnInteractSequence(Module.Selectables, wait: 0.2f, indices: buttonPresses);
 ```
 
-### `Evaluate`
+### `Evaluate<TThen>()`
 ---
 
 `Evaluate` is meant as a ternary operator for yield returning.
