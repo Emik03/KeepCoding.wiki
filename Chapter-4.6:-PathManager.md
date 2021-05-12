@@ -4,6 +4,22 @@
 
 None of the code within this class should be run on the editor, so please use the property `IsEditor` from ModuleScript or the global `Application.isEditor`.
 
+### Printing the hierarchy of a game object
+
+You can take any game object and print its directory with the following:
+
+```cs
+PathManager.PrintHierarchy(gameObject);
+```
+
+If you want to see the entire hierarchy, you can use `PrintFullHierarchy`, beware as this may lag the game.
+
+There are no arguments for this method since it takes all of the root objects of the current scene.
+
+```cs
+PathManager.PrintFullHierarchy(gameObject);
+```
+
 ### Getting the directory of a mod
 ---
 
