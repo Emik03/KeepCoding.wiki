@@ -190,6 +190,7 @@ var words = Helper.GetValues<Spelling>()
 Using these tools can help save time finding out the values of specific variables.
 
 ### `Read<T>()` and `Write<T>()`
+---
 
 `Write<T>()` allows you to write data to `KeepCoding` that can be accessed by any other module that uses this assembly, while `Read<T>()` allows you to read from that stored data.
 
