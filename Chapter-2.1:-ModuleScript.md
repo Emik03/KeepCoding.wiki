@@ -193,7 +193,7 @@ Using these tools can help save time finding out the values of specific variable
 
 `Write<T>()` allows you to write data to `KeepCoding` that can be accessed by any other module that uses this assembly, while `Read<T>()` allows you to read from that stored data.
 
-It requires that both mods use the same version of KeepCoding (as the assembly is strongly-named) so that the data can be interchanged and cross-compatible.
+It requires that both mods use the same version of `KeepCoding` (as the assembly is strongly-named) so that the data can be interchanged and cross-compatible.
 
 A key is used to identify the piece of data to write and read. Multiple different modules can use the same key because their moduleId is also used as part of this key.
 
