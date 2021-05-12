@@ -217,3 +217,6 @@ Returns all values from an enum as an array.
 
 #### `NullCheck<T>()`
 Checks for null of the argument provided, and will throw on null a [`NullReferenceException`](https://docs.microsoft.com/en-us/dotnet/api/system.nullreferenceexception?view=net-5.0), or a `NullIteratorException` if the argument `isArray` is set to true.
+
+#### `InsertNewlines()`
+Adds line breaks to a string, best used for `TextMesh` to not require adding line breaks manually to long stretches of text.
