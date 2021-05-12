@@ -5,6 +5,7 @@
 None of the code within this class should be run on the editor, so please use the property `IsEditor` from ModuleScript or the global `Application.isEditor`.
 
 ### Printing the hierarchy of a game object
+---
 
 You can take any game object and print its directory with the following:
 
