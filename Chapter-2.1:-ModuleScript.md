@@ -128,7 +128,7 @@ PlaySound("CustomSound1", loop: true);
 
 However, all sounds are required to be custom. An error is thrown if a default sound is used in a play sound call with looping enabled.
 
-### `Dump()` and `Call<T>()`
+### `Dump()`
 ---
 
 `Dump()` is the ultimate debugging tool which will log the variables inside. It attempts to deconstruct the item(s) provided automatically.
@@ -187,7 +187,37 @@ var words = Helper.GetValues<Spelling>()
     .ToDictionary(d => d.AssignCase());
 ```
 
-Using these tools can save you a lot of trouble of what variables currently are.
+Using these tools can help save time finding out the values of specific variables.
+
+### `Read<T>()` and `Write<T>()`
+
+`Write<T>()` allows you to write data to `KeepCoding` that can be accessed by any other module that uses this assembly, while `Read<T>()` allows you to read from that stored data.
+
+It requires that both mods use the same version of KeepCoding (as the assembly is strongly-named) so that the data can be interchanged and cross-compatible.
+
+A key is used to identify the piece of data to write and read. Multiple different modules can use the same key because their moduleId is also used as part of this key.
+
+Writing will not throw any exceptions, but reading does run the risk of throwing multiple exceptions for the following reasons:
+
+1. The requested module doesn't exist.
+2. The requested module does exist, but the key doesn't.
+3. The requested key does exist, but it is in the wrong data type.
+
+An example would be as follows...
+
+```cs
+// From assembly 'FirstModule.dll'
+Write<int>("Example Key", 42);
+```
+
+```cs
+// From assembly 'SecondModule.dll'
+int test = Read<int>("ExampleModule", "Example Key");
+Debug.Log(test); // 42, assuming that write comes first.
+
+// You can also suppress the exception for no key with 'allowDefault', but this will not suppress exceptions 1 and 3.
+test = Read<int>("ExampleModule", "Example Key", allowDefault: true);
+```
 
 ### Properties and Fields
 ---
