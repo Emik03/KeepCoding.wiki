@@ -62,7 +62,7 @@ This returns an IEnumerator, the last of which will contain the video files.
 A basic way of grabbing them could be along the lines of:
 
 ```cs
-VideoClip[] clips = new VideoClip[0];
+var clips = new VideoClip[0];
 
 var enumerator = KeepCoding.PathManager.LoadVideoClips("EmikModules", "hex");
 
