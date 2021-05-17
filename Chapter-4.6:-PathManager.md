@@ -66,7 +66,6 @@ VideoClip[] clips = new VideoClip[0];
 
 var enumerator = KeepCoding.PathManager.LoadVideoClips("EmikModules", "hex");
 
-var videos = enumerator.Las
 while (enumerator.MoveNext())
 {
     if (enumerator.Current.GetType() == typeof(VideoClip[]))
@@ -78,6 +77,8 @@ while (enumerator.MoveNext())
 
 Or alternatively...
 ```cs
+var enumerator = KeepCoding.PathManager.LoadVideoClips("EmikModules", "hex");
+
 var obj = enumerator.AsEnumerable().Cast<object>().Last();
 
 if (obj.GetType() == typeof(VideoClip[]))
