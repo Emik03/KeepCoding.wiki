@@ -49,6 +49,7 @@ You have to encapsulate the variable in a lambda expression, like so:
 var foo = "test";
 
 Helper.NameOfVariable(() => foo); // "foo"
+```
 
 #### `Unwrap()`
 Deconstructs any object into smaller components. If `getVariables` is set to true, then it will use reflection to peek into its properties and fields.
