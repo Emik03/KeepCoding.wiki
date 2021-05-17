@@ -64,8 +64,9 @@ A basic way of grabbing them could be along the lines of:
 ```cs
 VideoClip[] clips = new VideoClip[0];
 
-var enumerator = KeepCoding.v13.PathManager.LoadVideoClips("EmikModules", "hex");
+var enumerator = KeepCoding.PathManager.LoadVideoClips("EmikModules", "hex");
 
+var videos = enumerator.Las
 while (enumerator.MoveNext())
 {
     if (enumerator.Current.GetType() == typeof(VideoClip[]))
@@ -73,6 +74,14 @@ while (enumerator.MoveNext())
         clips = (VideoClip[])enumerator.Current;
     }
 }
+```
+
+Or alternatively...
+```cs
+var obj = enumerator.AsEnumerable().Cast<object>().Last();
+
+if (obj.GetType() == typeof(VideoClip[]))
+    clips = (VideoClip[])clips;
 ```
 
 Bare in mind that the game may lag since it won't be running the [`IEnumerator`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator?view=net-5.0) asynchronously.
