@@ -26,13 +26,11 @@ private new void Awake()
 `OnActivate()` is a method that is automatically assigned on the `OnActivate` event, meaning that you simply have to override the method for it to be called, without assigning it yourself.
 
 ```cs
-protected override void OnActivate()
+public override void OnActivate()
 {
     Debug.Log("This method runs when the lights turn on despite me not assigning it.");
 }
 ```
-
-Don't get intimidated by the special keywords! `protected` is simply the accessibility needed to go from `ModuleScript` to your module, while `override` means that you want to replace a method from `ModuleScript`.
 
 ### `OnTimerTick()`
 ---
@@ -42,7 +40,7 @@ Don't get intimidated by the special keywords! `protected` is simply the accessi
 In order to get the amount of time left, you simply get the property `TimeLeft`.
 
 ```cs
-protected override void OnTimerTick()
+public override void OnTimerTick()
 {
     Debug.Log(TimeLeft);
 }
