@@ -18,7 +18,7 @@ If you want to see the entire hierarchy, you can use `PrintFullHierarchy`, bewar
 There are no arguments for this method since it takes all of the root objects of the current scene.
 
 ```cs
-PathManager.PrintFullHierarchy(gameObject);
+PathManager.PrintFullHierarchy();
 ```
 
 ### Getting the directory of a mod
