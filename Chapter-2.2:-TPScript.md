@@ -20,11 +20,11 @@ An error will be received because there are 2 abstract methods that have yet to 
 ```cs
 public class ExampleModuleTPScript : TPScript<ExampleModuleScript>
 {
-    protected abstract IEnumerator ProcessTwitchCommand(string command)
+    public abstract IEnumerator ProcessTwitchCommand(string command)
     {
     }
 
-    protected abstract IEnumerator TwitchHandleForcedSolve()
+    public abstract IEnumerator TwitchHandleForcedSolve()
     {
     }
 }
@@ -91,12 +91,12 @@ int[] buttonPresses = Enumerable.Range(0, 10).ToArray();
 yield return OnInteractSequence(Module.Selectables, wait: 0.2f, indices: buttonPresses);
 ```
 
-### `Evaluate<TThen>()`
+### `Evaluate<T>()`
 ---
 
 `Evaluate` is meant as a ternary operator for yield returning.
 
-You cannot use a [ternary operator](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/conditional-operator) if the types are different normally, but because the Evaluate method returns an object, no casting is needed.
+You cannot use a [ternary operator](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/conditional-operator) if the types are different normally, unless you can use [C# 9's target-typed feature](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/conditional-operator), but because the Evaluate method returns an object, no casting is needed.
 
 ```cs
 bool b = Random.Range(0, 1f) > 0.5f;
@@ -110,4 +110,4 @@ You can also not include a right-hand side, which defaults to null.
 yield return Evaluate(b, Module.Selectable);
 ```
 
-**NOTE:** Keep in mind that `yield return null;` means that the command is valid, but any additional null returns won't not do anything.
+**NOTE:** Unity treates `yield return null;` as "wait until next frame", but is also used by the Twitch Plays mod to indicate that a command is valid. By yield returning null, you are surpressing the error message that the command in question doesn't exist. This isn't necessarily wrong, but keep in mind if you plan to use `Evaluate` before having verified that the string has a valid command within it.
