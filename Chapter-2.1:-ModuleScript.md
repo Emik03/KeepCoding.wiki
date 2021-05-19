@@ -269,6 +269,10 @@ Returns whether the needy is currently active.
 
 Auto-assigned from events `OnNeedyActivation` (true) and `OnNeedyDeactivation` (false).
 
+#### `IsVR` (bool)
+
+Returns whether the game is being ran on Virtual Reality.
+
 #### `ModuleId` (int)
 
 Returns the current ID number of the module, which is the amount of times the module has been [instantiated](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html).
