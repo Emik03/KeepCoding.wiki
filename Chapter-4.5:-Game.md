@@ -7,9 +7,42 @@ It contains nested classes for each part of the game it needs to access.
 
 Anything inside this class should not be run on Unity as this makes it search for the game's dll, causing many errors.
 
-### `ModSourceEnum` (nested enum)
+### `ControlType` (nested enum)
+---
 
-Contains information about the way that a mod is stored. This is a replica of the game's `ModSourceEnum`, with the only difference being that its implementation lies in this library, making it accessible and safe to use in the editor.
+Contains information about the way the game is being played. This is a replicate of the game's `Assets.Scripts.Input.ControlType`, with the only difference being that its implementation lies in this library, making it accessible and safe to use in the editor.
+
+### Constants
+---
+
+- Gamepad (0)
+
+This means that the game is being controlled with a gamepad controller.
+
+- Gaze (1)
+
+This means that the game is being controlled with a virtual reality headset.
+
+- Mouse (2)
+
+This means that the game is being controlled with a mouse.
+
+- Motion (3)
+
+This means that the game is being controlled with virtual reality headset and controller.
+
+- Touch (4)
+
+This means that the game is being controlled with touch controls.
+
+- ThreeDOF (5)
+
+This means that the game is being controlled with three degrees of freedom, part of virtual reality.
+
+### `ModSourceEnum` (nested enum)
+---
+
+Contains information about the way that a mod is stored. This is a replica of the game's `Assets.Scripts.Mods.ModInfo.ModSourceEnum`, with the only difference being that its implementation lies in this library, making it accessible and safe to use in the editor.
 
 ### Constants
 ---
@@ -26,7 +59,25 @@ This means that the mod is stored locally. Within the game's application there c
 
 This means that the mod is stored from the workshop, which can be accessed from steam's workshop folder.
 
-### `ModManager`
+### `KTInputManager` (nested class)
+---
+
+`KTInputManager` allows access into how the game is being interacted with.
+
+### Properties
+---
+
+#### `IsCurrentControlTypeVR` (bool)
+
+Determines if the current way the game is being controlled is VR-related.
+
+It uses `CurrentControlType` to check if it's any of `ControlType.Gaze`, `ControlType.Motion`, or `ControlType.ThreeDOF`.
+
+#### `CurrentControlType` (ControlType)
+
+Gets the current controller type of the game.
+
+### `ModManager` (nested class)
 ---
 
 `ModManager` allows access into the game's mod path searching methods.
