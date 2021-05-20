@@ -3,13 +3,13 @@ For more information about Twitch Plays implementation, read [here](https://gith
 ### `TPScript`
 ---
 
-To take advantage of the library's Twitch Plays base [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes), you first need to create a new [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes).
+To take advantage of the library's Twitch Plays base [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes), you first need to create a new [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) and therefore a new file.
 
 You will need to specify what module you are implementing Twitch Plays support for as the [generic](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/generic-type-parameters) type.
 
-```cs
-public class ExampleModuleScript : ModuleScript { /* ... */ }
+Assuming that `ExampleModuleScript` is our target, which inheits from `ModuleScript`, declare the follow class in a separate file as such:
 
+```cs
 public class ExampleModuleTPScript : TPScript<ExampleModuleScript>
 {
 }
