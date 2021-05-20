@@ -7,7 +7,7 @@ To take advantage of the library's Twitch Plays base [class](https://docs.micros
 
 You will need to specify what module you are implementing Twitch Plays support for as the [generic](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/generic-type-parameters) type.
 
-Assuming that `ExampleModuleScript` is our target, which inheits from `ModuleScript`, declare the follow class in a separate file as such:
+Assuming that `ExampleModuleScript` is our target, which inheits from `ModuleScript`, declare the follow [class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/classes) in a separate file as such:
 
 ```cs
 public class ExampleModuleTPScript : TPScript<ExampleModuleScript>
