@@ -223,12 +223,6 @@ test = Read<int>("ExampleModule", "Example Key", allowDefault: true);
 
 `ModuleScript` also grants you access to a bunch of properties essential for module-creation.
 
-#### `TimeModeActive`, `TwitchPlaysActive`, `TwitchPlaysSkipTimeAllowed`, `TwitchShouldCancelCommand`, `ZenModeActive` (bool)
-
-These values are set by the Twitch Plays mod using reflection.
-
-For more information about them, refer to [this](https://github.com/samfundev/KtaneTwitchPlays/wiki/External-Mod-Module-Support#additional-implementation-tasks) repository.
-
 #### `IsActive` (bool)
 
 Returns whether lights are on.
@@ -269,9 +263,21 @@ Returns whether the needy is currently active.
 
 Auto-assigned from events `OnNeedyActivation` (true) and `OnNeedyDeactivation` (false).
 
+#### `IsTP` (bool)
+
+Returns whether the Twitch Plays mod is enabled.
+
+#### `IsTimeMode` (bool)
+
+Returns whether the bomb is in Time Mode, a mode where time is gained after each solve and there is no strike counter.
+
 #### `IsVR` (bool)
 
 Returns whether the game is being ran on Virtual Reality.
+
+#### `IsZenMode` (bool)
+
+Returns whether the bomb is in Zen or Training mode, modes where the timer goes up and the bomb cannot blow up.
 
 #### `ModuleId` (int)
 
@@ -284,12 +290,6 @@ This makes each [instantiation's](https://docs.unity3d.com/ScriptReference/Objec
 Returns the current number of seconds remaining on the timer.
 
 `KMBombInfo` needs to be assigned for this property to work.
-
-#### `ModBundleName` (string)
-
-A public field which contains the entire mod's ID. Not to be mistaken with the module's ID, or ModuleType.
-
-This is necessary to be able to obtain anything from the `PathManager` class.
 
 #### `Version` (string)
 
