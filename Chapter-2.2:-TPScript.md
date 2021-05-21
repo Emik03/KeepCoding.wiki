@@ -30,6 +30,15 @@ public class ExampleModuleTPScript : TPScript<ExampleModuleScript>
 }
 ```
 
+### Inspector
+
+There are 2 custom buttons, `Force Solve` and `Force Solve All`.
+
+- Pressing `Force Solve` runs the autosolver of the current module.
+- Pressing `Force Solve All` runs the autosolver of all `KeepCoding` modules.
+
+Unlike running the autosolver command, this one will throw an error if the module isn't solved by the end of the `IEnumerator`. This is because Twitch Plays automatically solves your module if the `IEnumerator` ends, which is considered a mistake.
+
 ### Properties and fields
 ---
 
