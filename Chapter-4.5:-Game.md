@@ -77,6 +77,30 @@ It uses `CurrentControlType` to check if it's any of `ControlType.Gaze`, `Contro
 
 Gets the current controller type of the game.
 
+### `Mission` (nested class)
+---
+
+`Mission` allows access into the game's mission state.
+
+### Properties
+---
+
+#### `PacingEventsEnabled` (bool)
+
+Determines whether or not all pacing events are enabled.
+
+#### `DescriptionTerm` (string)
+
+The description as it appears in the bomb binder.
+
+#### `DisplayNameTerm` (string)
+
+The mission name as it appears in the bomb binder.
+
+#### `ID` (string)
+
+The ID of the mission.
+
 ### `ModManager` (nested class)
 ---
 
