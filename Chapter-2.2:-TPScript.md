@@ -42,9 +42,19 @@ Unlike running the autosolver command, this one will throw an error if the modul
 ### Properties and fields
 ---
 
-`TPScript` has the fields `TimeModeActive`, `TwitchPlaysActive`, `TwitchPlaysSkipTimeAllowed`, `TwitchShouldCancelCommand`, `ZenModeActive`, and `TwitchAbandonModule` which is all documented from the [repository](https://github.com/samfundev/KtaneTwitchPlays/wiki/External-Mod-Module-Support#advanced-implementation) mentioned earlier.
+#### `IsTimeSkippable` (bool)
+
+`IsTimeSkippable` determines if it should allow for the timer to be skipped when the module it is in, as well as any other modules that would like to skip time, are the only unsolved modules left on the bomb. 
+
+#### `IsCancelCommand`
+
+`IsCancelCommand` determines if it should cancel command processing. If this returns true, then stop processing the command, clean up, then do a `yield return Cancelled;` to acknowledge the cancel.
+
+#### `TwitchHelpMessage`
 
 `TwitchHelpMessage` is a public field, which means that you assign it from [Unity](https://unity.com/). It will work the same way as having it implemented in code.
+
+#### `Module`
 
 `Module` is the property that gives you access to the current module and allows you to interact/read from.
 
