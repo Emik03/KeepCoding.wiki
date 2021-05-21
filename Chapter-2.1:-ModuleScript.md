@@ -1,3 +1,8 @@
+### `ModuleScript`
+---
+
+`ModuleScript` is the main script you will be working for, both for regular and needy modules. It has a ton of methods, properties, and other declarations to make module-creation easier.
+
 ### [`Start()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Start.html) and [`Awake()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html)
 ---
 
