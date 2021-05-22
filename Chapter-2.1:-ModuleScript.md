@@ -2,6 +2,83 @@
 ---
 
 `ModuleScript` is the main script you will be working for, both for regular and needy modules. It has a ton of methods, properties, and other declarations to make module-creation easier.
+### Properties
+---
+
+#### `IsActive` (bool)
+
+Returns whether lights are on.
+
+Auto-assigned into `OnActivate`.
+
+#### `IsEditor` (bool)
+
+Returns whether the module is ran in-game or the editor.
+
+Shorthand for `Application.isEditor`, which returns the same thing.
+
+#### `IsLastInstantiated` (bool)
+
+Returns whether the module is the last instance that has been cloned by the game.
+
+If an action is only meant to be done by one module on code that is run by all of them, this is the property to use.
+
+**NOTE:** This property will not work correctly when called in `Awake()`, make sure to call it in `Start()` (frame 1) or later!
+
+#### `IsSolved` (bool)
+
+Returns whether the module has been solved.
+
+It can only be assigned true by calling `Solve()`.
+
+#### `HasStruck` (bool)
+
+Returns whether the module has struck.
+
+It can only be assigned true by calling `Strike()`
+
+It can only be assigned false from `TPScript`'s `OnInteractSequence()`.
+
+#### `IsNeedyActive` (bool)
+
+Returns whether the needy is currently active.
+
+Auto-assigned from events `OnNeedyActivation` (true) and `OnNeedyDeactivation` (false).
+
+#### `IsVR` (bool)
+
+Returns whether the game is being ran on Virtual Reality.
+
+#### `ModuleId` (int)
+
+Returns the current ID number of the module, which is the amount of times the module has been [instantiated](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html).
+
+This makes each [instantiation's](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html) ID unique, making them differentiable in logging.
+
+#### `TimeLeft` (int)
+
+Returns the current number of seconds remaining on the timer.
+
+`KMBombInfo` needs to be assigned for this property to work.
+
+#### `Version` (string)
+
+Returns the version number, obtained from finding and parsing modInfo.json, which is a file that comes with every mod.
+
+Since this is meant to be used at runtime, calling this in the editor will simply return `Can't get Version Number in Editor`.
+
+#### `Sounds` (Sound[])
+
+Contains every sound played by the module with `PlaySound()`.
+
+You can easily mute the module by using the extension method to mute the property.
+
+```cs
+Sounds.StopSound();
+```
+
+### Methods
+---
 
 ### [`Start()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Start.html) and [`Awake()`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html)
 ---
@@ -221,81 +298,4 @@ Debug.Log(test); // 42, assuming that write comes first.
 
 // You can also suppress the exception for no key with 'allowDefault', but this will not suppress exceptions 1 and 3.
 test = Read<int>("ExampleModule", "Example Key", allowDefault: true);
-```
-
-### Properties and Fields
----
-
-`ModuleScript` also grants you access to a bunch of properties essential for module-creation.
-
-#### `IsActive` (bool)
-
-Returns whether lights are on.
-
-Auto-assigned into `OnActivate`.
-
-#### `IsEditor` (bool)
-
-Returns whether the module is ran in-game or the editor.
-
-Shorthand for `Application.isEditor`, which returns the same thing.
-
-#### `IsLastInstantiated` (bool)
-
-Returns whether the module is the last instance that has been cloned by the game.
-
-If an action is only meant to be done by one module on code that is run by all of them, this is the property to use.
-
-**NOTE:** This property will not work correctly when called in `Awake()`, make sure to call it in `Start()` (frame 1) or later!
-
-#### `IsSolved` (bool)
-
-Returns whether the module has been solved.
-
-It can only be assigned true by calling `Solve()`.
-
-#### `HasStruck` (bool)
-
-Returns whether the module has struck.
-
-It can only be assigned true by calling `Strike()`
-
-It can only be assigned false from `TPScript`'s `OnInteractSequence()`.
-
-#### `IsNeedyActive` (bool)
-
-Returns whether the needy is currently active.
-
-Auto-assigned from events `OnNeedyActivation` (true) and `OnNeedyDeactivation` (false).
-
-#### `IsVR` (bool)
-
-Returns whether the game is being ran on Virtual Reality.
-
-#### `ModuleId` (int)
-
-Returns the current ID number of the module, which is the amount of times the module has been [instantiated](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html).
-
-This makes each [instantiation's](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html) ID unique, making them differentiable in logging.
-
-#### `TimeLeft` (int)
-
-Returns the current number of seconds remaining on the timer.
-
-`KMBombInfo` needs to be assigned for this property to work.
-
-#### `Version` (string)
-
-Returns the version number, obtained from finding and parsing modInfo.json, which is a file that comes with every mod.
-
-Since this is meant to be used at runtime, calling this in the editor will simply return `Can't get Version Number in Editor`.
-
-#### `Sounds` (Sound[])
-
-Contains every sound played by the module with `PlaySound()`.
-
-You can easily mute the module by using the extension method to mute the property.
-
-```cs
-Sounds.StopSound();
 ```
