@@ -42,13 +42,25 @@ Unlike running the autosolver command, this one will throw an error if the modul
 ### Properties and fields
 ---
 
-#### `IsTimeSkippable` (bool)
-
-`IsTimeSkippable` determines if it should allow for the timer to be skipped when the module it is in, as well as any other modules that would like to skip time, are the only unsolved modules left on the bomb. 
-
-#### `IsCancelCommand`
+#### `IsCancelCommand` (bool)
 
 `IsCancelCommand` determines if it should cancel command processing. If this returns true, then stop processing the command, clean up, then do a `yield return Cancelled;` to acknowledge the cancel.
+
+#### `IsTimeSkippable` (bool)
+
+`IsTimeSkippable` determines if it should allow for the timer to be skipped when the module it is in, as well as any other modules that would like to skip time, are the only unsolved modules left on the bomb.
+
+#### `IsTimeMode` (bool)
+
+Returns whether the bomb is in Time Mode, a mode where time is gained after each solve and there is no strike counter.
+
+#### `IsTP` (bool)
+
+Returns whether the Twitch Plays mod is enabled.
+
+#### `IsZenMode` (bool)
+
+Returns whether the bomb is in Zen or Training mode, modes where the timer goes up and the bomb cannot blow up.
 
 #### `TwitchHelpMessage`
 
