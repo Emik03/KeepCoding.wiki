@@ -69,7 +69,7 @@ Since this is meant to be used at runtime, calling this in the editor will simpl
 
 #### `TP` (ITP)
 
-Returns the interface of a component attached to the same game object as this one
+Returns the interface of a component attached to the same game object as this one.
 
 This is mainly meant to be used to access the properties that return fields which are reflected by Twitch Plays.
 
