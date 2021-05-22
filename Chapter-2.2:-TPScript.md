@@ -70,6 +70,10 @@ Returns whether the bomb is in Zen or Training mode, modes where the timer goes 
 
 `Module` is the property that gives you access to the current module and allows you to interact/read from.
 
+#### `AbandonModule` (List<KMBombModule>)
+
+`AbandonModule` contains modules that it should stop processing. Currently, the only module that uses this capability is Souvenir.
+
 ## (Don't) Yield return strings
 
 There are methods and constants to use for yield returning strings both for built-in documentation and to prevent misspelling a query.
