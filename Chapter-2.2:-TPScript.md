@@ -62,11 +62,11 @@ Returns whether the Twitch Plays mod is enabled.
 
 Returns whether the bomb is in Zen or Training mode, modes where the timer goes up and the bomb cannot blow up.
 
-#### `TwitchHelpMessage`
+#### `TwitchHelpMessage` (string)
 
 `TwitchHelpMessage` is a public field, which means that you assign it from [Unity](https://unity.com/). It will work the same way as having it implemented in code.
 
-#### `Module`
+#### `Module` (ModuleScript)
 
 `Module` is the property that gives you access to the current module and allows you to interact/read from.
 
