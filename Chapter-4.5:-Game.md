@@ -85,15 +85,15 @@ Gets the current controller type of the game.
 ### Properties
 ---
 
-#### `PacingEventsEnabled` (bool)
+#### `IsPacingEvents` (bool)
 
 Determines whether or not all pacing events are enabled.
 
-#### `DescriptionTerm` (string)
+#### `Description` (string)
 
 The description as it appears in the bomb binder.
 
-#### `DisplayNameTerm` (string)
+#### `DisplayName` (string)
 
 The mission name as it appears in the bomb binder.
 
