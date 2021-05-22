@@ -299,8 +299,8 @@ Write<int>("Example Key", 42);
 
 ```cs
 // From assembly 'SecondModule.dll'
-int test = Read<int>("ExampleModule", "Example Key");
-Debug.Log(test); // 42, assuming that write comes first.
+int[] test = Read<int>("ExampleModule", "Example Key");
+Debug.Log(test.UnwrapToString()); // 42, assuming that write comes first.
 
 // You can also suppress the exception for no key with 'allowDefault', but this will not suppress exceptions 1 and 3.
 test = Read<int>("ExampleModule", "Example Key", allowDefault: true);
