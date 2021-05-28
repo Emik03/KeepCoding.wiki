@@ -4,7 +4,7 @@
 
 None of the code within this class should be run on the editor, so please use the property `IsEditor` from ModuleScript or the global `Application.isEditor`.
 
-### Getting the name of an assembly.
+### Getting the name of an assembly
 ---
 
 You can pass in data from any assembly and return with the assembly's name. This is currently used to get the name of your assembly when you pass in generics or a type with any of the other methods.
