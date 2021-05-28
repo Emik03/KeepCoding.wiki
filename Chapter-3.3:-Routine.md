@@ -51,6 +51,12 @@ _routine.Restart(10);
 _routine.RestartAll(10);
 ```
 
+You can start or restart a coroutine depending on whether it is currently having one.
+
+```cs
+_routine.StartOrRestart();
+```
+
 You can stop a coroutine.
 
 ```cs
