@@ -7,6 +7,16 @@ It contains nested classes for each part of the game it needs to access.
 
 Anything inside this class should not be run on Unity as this makes it search for the game's dll, causing many errors.
 
+### Properties
+
+### `Bomb` (object)
+
+Gets the internal bomb component. 
+
+Since a reference to the game isn't allowed under Unity it has to be boxed around object.
+
+The true type is `Bomb`, part of `Assembly-CSharp.dll`.
+
 ### `ControlType` (nested enum)
 ---
 
