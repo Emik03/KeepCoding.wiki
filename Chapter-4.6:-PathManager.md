@@ -4,6 +4,17 @@
 
 None of the code within this class should be run on the editor, so please use the property `IsEditor` from ModuleScript or the global `Application.isEditor`.
 
+### Getting the name of an assembly.
+---
+
+You can pass in data from any assembly and return with the assembly's name. This is currently used to get the name of your assembly when you pass in generics or a type with any of the other methods.
+
+```cs
+string self = PathManager.NameOfAssembly(typeof(SelfType));
+self = PathManager.NameOfAssembly(GetType());
+self = PathManager.NameOfAssembly<SelfType>();
+```
+
 ### Printing the hierarchy of a game object
 ---
 
@@ -27,9 +38,12 @@ To get the directory of a mod, simply type the Id of the mod you wish to grab.
 To get itself, you can pass in any element that is from your assembly, with `NameOfAssembly()`.
 
 ```cs
-string selfPath = PathManager.GetPath(ModBundleName);
-string otherPath = PathManager.GetPath("EmikModules");
-string otherSamePath = PathManager.GetPath(GetType());
+string selfPath = PathManager.GetPath("YourModId");
+selfPath = PathManager.GetPath(GetType());
+selfPath = PathManager.GetPath(typeof(SelfType));
+selfPath = PathManager.GetPath<SelfType>();
+
+string otherPath = PathManager.GetPath("AnotherModId");
 ```
 
 This will throw an exception if the module cannot be found however.
@@ -37,9 +51,7 @@ This will throw an exception if the module cannot be found however.
 To get the `ModInfo` of a mod, simply type the Id of the mod you wish to grab the `modInfo.json` from. 
 
 ```cs
-var selfModInfo = PathManager.GetModInfo(ModBundleName);
-var otherModInfo = PathManager.GetModInfo("EmikModules");
-var otherSameModInfo = PathManager.GetModInfo(GetType());
+var selfModInfo = PathManager.GetModInfo(GetType());
 ```
 
 ### Loading video clips
