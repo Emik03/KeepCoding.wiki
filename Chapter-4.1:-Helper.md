@@ -179,6 +179,9 @@ Gets the lower bound of a string or array. Usually this is 0, however unmanaged 
 #### `LengthOrDefault()`
 Returns the length of the array, or if null, 0.
 
+#### `Logger()`
+Returns a log function depending on the `LogType` that was passed in.
+
 #### `MemberCount<T>()`
 Returns the number of members in an enum.
 
