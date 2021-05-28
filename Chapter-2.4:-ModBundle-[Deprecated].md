@@ -1,4 +1,4 @@
-# THIS ARTICLE IS DEPRECATED AS OF VERSION 3.0
+## WARNING: This class no longer exists as of `KeepCoding` Version 3+.
 
 ### `ModBundle`
 ---
