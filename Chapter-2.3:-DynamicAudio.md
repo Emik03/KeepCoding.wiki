@@ -21,6 +21,9 @@ private void Start()
 ### Fields
 ---
 
+#### `IsPlaying` (bool)
+Determines if it's currently playing audio.
+
 #### `IsMusicLayer` (bool)
 Determines if it should scale the volume based on the music volume or sound volume.
 
@@ -37,6 +40,7 @@ This array is used to search for a sound if a string is used. If you prefer to u
 Returns the volume of the music if `IsMusicLayer` is true, and the volume of the sound otherwise. This value ranges between 0 and 100.
 
 #### `AudioSource` ([`AudioSource`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/AudioSource.html))
+Returns the audio source used by this class.
 
 ### Methods
 ---
