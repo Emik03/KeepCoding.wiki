@@ -92,6 +92,19 @@ private void InteractHandler(int i)
 }
 ```
 
+`KMSelectable[]` can also use a `Action<KMSelectable>` if needed.
+
+```cs
+private void Start()
+{
+    Selectables.Assign(onInteract: InteractHandler);
+}
+
+private void InteractHandler(KMSelectable selectable)
+{
+}
+```
+
 `KMGameInfo` uses an [`Action<bool>`](https://docs.microsoft.com/en-us/dotnet/api/system.action-1?view=net-5.0), meaning that a boolean needs to be passed as an argument. The boolean passed in is whether the lights/alarm clock go on (true) and off (false).
 
 ```cs
