@@ -13,12 +13,10 @@ You can take any game object and print its directory with the following:
 PathManager.PrintHierarchy(gameObject);
 ```
 
-If you want to see the entire hierarchy, you can use `PrintFullHierarchy`, beware as this may lag the game.
-
-There are no arguments for this method since it takes all of the root objects of the current scene.
+If you want to see the entire hierarchy, you can use `PrintHierarchy` with no arguments, beware as this may lag the game.
 
 ```cs
-PathManager.PrintFullHierarchy();
+PathManager.PrintHierarchy();
 ```
 
 ### Getting the directory of a mod
@@ -26,11 +24,12 @@ PathManager.PrintFullHierarchy();
 
 To get the directory of a mod, simply type the Id of the mod you wish to grab.
 
-To get itself, you can use the public field `ModBundleName`.
+To get itself, you can pass in any element that is from your assembly, with `NameOfAssembly()`.
 
 ```cs
 string selfPath = PathManager.GetPath(ModBundleName);
 string otherPath = PathManager.GetPath("EmikModules");
+string otherSamePath = PathManager.GetPath(GetType());
 ```
 
 This will throw an exception if the module cannot be found however.
@@ -40,6 +39,7 @@ To get the `ModInfo` of a mod, simply type the Id of the mod you wish to grab th
 ```cs
 var selfModInfo = PathManager.GetModInfo(ModBundleName);
 var otherModInfo = PathManager.GetModInfo("EmikModules");
+var otherSameModInfo = PathManager.GetModInfo(GetType());
 ```
 
 ### Loading video clips
@@ -54,7 +54,7 @@ Then, go into the AssetBundler and be sure to include your bundle as a valid fil
 From there, you can call the method, this requires the name of your assembly, and the name of the bundle file.
 
 ```cs
-PathManager.LoadVideoClips(ModBundleName, "myBundleName");
+PathManager.LoadVideoClips(GetType(), "myBundleName");
 ```
 
 This returns an IEnumerator, the last of which will contain the video files.
@@ -64,7 +64,7 @@ A basic way of grabbing them could be along the lines of:
 ```cs
 var clips = new VideoClip[0];
 
-var enumerator = KeepCoding.PathManager.LoadVideoClips("EmikModules", "hex");
+var enumerator = KeepCoding.PathManager.LoadVideoClips(GetType(), "hex");
 
 while (enumerator.MoveNext())
 {
@@ -77,7 +77,7 @@ while (enumerator.MoveNext())
 
 Or alternatively...
 ```cs
-var enumerator = KeepCoding.PathManager.LoadVideoClips("EmikModules", "hex");
+var enumerator = KeepCoding.PathManager.LoadVideoClips(GetType(), "hex");
 
 var obj = enumerator.AsEnumerable().Cast<object>().Last();
 
@@ -94,14 +94,14 @@ Loading unmanaged libraries are easy thanks to the `PathManager.LoadLibrary()` m
 
 From `ModuleScript`, call the method. It is acceptable to call this on each [instantiation](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html) of a module, as there is a check to see if the same assembly is trying to load the same library name.
 ```cs
-PathManager.LoadLibrary(ModBundleName, "libYourLibraryName");
+PathManager.LoadLibrary(GetType(), "libYourLibraryName");
 ```
 
 You should add a [try-catch](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/try-catch) to make sure that the module doesn't freeze if it fails to run.
 ```cs
 try
 {
-    PathManager.LoadLibrary(ModBundleName, "libYourLibraryName");
+    PathManager.LoadLibrary(GetType(), "libYourLibraryName");
 }
 catch (FileNotFoundException e)
 {
