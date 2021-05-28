@@ -1,3 +1,5 @@
+# THIS ARTICLE IS DEPRECATED AS OF VERSION 3.0
+
 ### `ModBundle`
 ---
 
