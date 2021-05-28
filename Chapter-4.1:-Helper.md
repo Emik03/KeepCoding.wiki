@@ -67,13 +67,20 @@ dictionary.SetOrReplace("testKey", i => ++i);
 ```
 
 #### `Call<T>()`
-Invokes a method, and returns the argument. The original argument will not be modified.
+Logs and returns the argument. The original argument will not be modified.
 
 This can be used for debugging, or for calling things within the same line.
 
 ```cs
-var a = (2 + 1).Call(i => Debug.Log(++i)); // 3
-Debug.Log(a); // 2
+var a = false.Call(); // false
+Debug.Log(a); // false
+```
+
+You can also invoke a method. This can be used for debugging, or for calling things within the same line.
+
+```cs
+var a = (2 + 1).Call(i => Debug.Log(++i)); // 4
+Debug.Log(a); // 3
 ```
 
 You can also use an array and pass in indices.
