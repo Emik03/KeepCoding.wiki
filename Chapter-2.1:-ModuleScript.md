@@ -124,10 +124,22 @@ public override void OnActivate()
 }
 ```
 
+### `OnModuleStrike()`
+
+`OnModuleStrike()` is a method that will run whenever any module has struck. The Id of the module is passed in as an argument.
+
+### `OnNeedySolved()`
+
+`OnModuleStrike()` is a method that will run whenever any needy has been defused. The Id of the module is passed in as an argument.
+
+### `OnSolvableSolved()`
+
+`OnModuleStrike()` is a method that will run whenever any needy has been defused. The Id of the module is passed in as an argument.
+
 ### `OnTimerTick()`
 ---
 
-`OnTimerTick()` is a method that will run whenever the total amount of seconds left on the timer change. If you do use this override remember to add `KMBombInfo` as a [component](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html) as your module script [component](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html).
+`OnTimerTick()` is a method that will run whenever the total amount of seconds left on the timer change. For this method to work in the Editor you need  to add `KMBombInfo` as a [component](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html) on the same [GameObject](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/GameObject.html) as your module script [component](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html), however in-game this is unnecessary as it pulls a `Bomb` [component](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Component.html).
 
 In order to get the amount of time left, you simply get the property `TimeLeft`.
 
@@ -242,18 +254,6 @@ var v = Vector3.zero;
 Dump(true, () => v);
 ```
 
-Not specifying any [lambda expressions](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions) will use reflection to capture every field and property on the current module.
-
-```cs
-Dump();
-```
-
-You can also make it output the values of each field/property using the same methodology as before.
-
-```cs
-Dump(true);
-```
-
 While on the subject of debugging, there is also another very useful method called `Call<T>()`.
 
 In `Call<T>()` it simply runs an [action](https://docs.microsoft.com/en-us/dotnet/api/system.action-1?view=net-5.0) and returns itself afterward, this is very important because it means that you can log in the middle of a chain of extension methods without splitting them up. `Call<T>()` works excellently with `Dump`.
@@ -272,6 +272,17 @@ Take this example for instance, let's say that you aren't sure if this gives you
 var words = Helper.GetValues<Spelling>()
     .SelectMany(s => Helper.GetValues<Casing>()
     .Call(o => Dump(() => o)) // This will not affect the output, however we are able to see what it currently is after SelectMany, but before Select.
+    .Select(c => s.ToTuple(c)))
+    .ToArray()
+    .ToDictionary(d => d.AssignCase());
+```
+
+There is also an overload that allows you to default to log the argument.
+
+```cs
+var words = Helper.GetValues<Spelling>()
+    .SelectMany(s => Helper.GetValues<Casing>()
+    .Call() // This will not affect the output, however we are able to see what it currently is after SelectMany, but before Select.
     .Select(c => s.ToTuple(c)))
     .ToArray()
     .ToDictionary(d => d.AssignCase());
