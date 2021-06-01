@@ -23,6 +23,9 @@ Determines if both colors have equal values.
 #### `Replace()`
 Replaces a value from any vector or color component and returns the new result.
 
+#### `ToLogger()`
+Wraps the arguments provided into a logger type.
+
 #### `ToTuple()`
 Converts a set of variables into the tuple type.
 
