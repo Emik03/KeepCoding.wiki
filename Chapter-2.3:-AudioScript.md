@@ -1,7 +1,7 @@
 ### `AudioScript`
 ---
 
-`AudioScript` (formelly DynamicAudio) is a script that addresses a problem with `KMAudio`, notably that you cannot easily stop, pause, or otherwise adjust the audio once it has started.
+`AudioScript` (formelly DynamicAudio) is a script that addresses a problem with `KMAudio`, notably that you cannot easily pause or adjust the audio while playing.
 
 This class uses UnityEngine's [`AudioSource`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/AudioSource.html), but will scale the volume based on the volume of the current game which is obtained from `PlayerSettings`. Because of this, it can only play one sound at most, however this can be worked around by using multiple instances.
 
