@@ -8,6 +8,17 @@ It contains nested classes for each part of the game it needs to access.
 Anything inside this class should not be run on Unity as this makes it search for the game's dll, causing many errors.
 
 ### Properties
+---
+
+### `AddStrikes` (`Action<GameObject, int>`)
+
+Gets a callable method that will add strikes to the bomb that comes from the caller.
+
+Negative numbers are supported.
+
+### `SetStrikes` (`Action<GameObject, int>`)
+
+Gets a callable method that will set strikes to the bomb that comes from the caller.
 
 ### `Bomb` (object)
 
@@ -16,6 +27,14 @@ Gets the internal bomb component.
 Since a reference to the game isn't allowed under Unity it has to be boxed around object.
 
 The true type is `Bomb`, part of `Assembly-CSharp.dll`.
+
+### `Timer` (object)
+
+Gets the internal timer component. 
+
+Since a reference to the game isn't allowed under Unity it has to be boxed around object.
+
+The true type is `TimerComponent`, part of `Assembly-CSharp.dll`.
 
 ### `ControlType` (nested enum)
 ---
