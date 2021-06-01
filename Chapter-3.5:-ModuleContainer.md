@@ -7,7 +7,7 @@ You can create one by using either constructors.
 
 ```cs
 var container = new ModuleContainer(Get<KMBombModule>(true), Get<KMNeedyModule>(true)); // KMBombModule, KMNeedyModule
-var container = new ModuleContainer(this); // Component (does GetComponent)
+container = new ModuleContainer(this); // Component (does GetComponent)
 ```
 
 You can implicitly cast `KMBombModule` and `KMNeedyModule` into this type, which will simply create a new instance of the class.
