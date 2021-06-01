@@ -49,11 +49,15 @@ Auto-assigned from events `OnNeedyActivation` (true) and `OnNeedyDeactivation` (
 
 Returns whether the game is being ran on Virtual Reality.
 
-#### `ModuleId` (int)
+#### `Id` (int)
 
 Returns the current ID number of the module, which is the amount of times the module has been [instantiated](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html).
 
 This makes each [instantiation's](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html) ID unique, making them differentiable in logging.
+
+#### `LastId` (int)
+
+The last instantiation of the module.
 
 #### `TimeLeft` (int)
 
