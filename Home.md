@@ -9,10 +9,9 @@ using KeepCoding;
 ```
 
 The chapters are split based on the category:
-1. Introduces the core parts of the library.
-2. Introduces all MonoBehaviour scripts.
-3. Introduces all instanced classes.
-4. Introduces all static classes.
+1. Introduces all MonoBehaviour scripts.
+2. Introduces all instanced classes.
+3. Introduces all static classes.
 
 Before diving in, remember that the XML documentation provides more specific detail to each method and property, so be sure to read those!
 
