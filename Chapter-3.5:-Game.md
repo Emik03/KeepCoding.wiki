@@ -36,6 +36,14 @@ Since a reference to the game isn't allowed under Unity it has to be boxed aroun
 
 The true type is `TimerComponent`, part of `Assembly-CSharp.dll`.
 
+### `Vanillas`
+
+Gets all of the vanilla modules from the current bomb.
+
+Since a reference to the game isn't allowed under Unity it has to be boxed around object.
+
+The true type is `BombComponent`, part of `Assembly-CSharp.dll`.
+
 ### `ControlType` (nested enum)
 ---
 
