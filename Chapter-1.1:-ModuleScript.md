@@ -77,6 +77,14 @@ Returns the interface of a component attached to the same game object as this on
 
 This is mainly meant to be used to access the properties that return fields which are reflected by Twitch Plays.
 
+#### `Bomb` (KMBomb)
+
+Returns the instance of the current bomb the module is on.
+
+#### `Modules` (ModuleContainer[])
+
+Contains every module on the bomb, encapsulated in `ModuleContainer`s.
+
 #### `Sounds` (Sound[])
 
 Contains every sound played by the module with `PlaySound()`.
