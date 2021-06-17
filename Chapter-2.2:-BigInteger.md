@@ -54,8 +54,8 @@ var otherBigInteger = bigInteger.Clone();
 You can determine if it's within a range.
 
 ```cs
-b = bigInteger.IsInRange(2, 2);
-b = bigInteger.IsInRange(bigInteger.Zero, bigInteger.One);
+b = bigInteger.IsBetween(2, 2);
+b = bigInteger.IsBetween(BigInteger.Zero, BigInteger.One);
 ```
 
 You can determine the length, upperbound, lowerbound, and whether or not it is negative with properties.
