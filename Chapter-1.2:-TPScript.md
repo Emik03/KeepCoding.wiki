@@ -62,9 +62,17 @@ Returns whether the Twitch Plays mod is enabled.
 
 Returns whether the bomb is in Zen or Training mode, modes where the timer goes up and the bomb cannot blow up.
 
+#### `Manual` (string)
+
+Determines the manual's link sent when the bot sends it in the chat.
+
+#### `Help` (string)
+
+Property for `TwitchHelpMessage`.
+
 #### `TwitchHelpMessage` (string)
 
-`TwitchHelpMessage` is a public field, which means that you assign it from [Unity](https://unity.com/). It will work the same way as having it implemented in code.
+`TwitchHelpMessage` is a serialized field, which means that you assign it from [Unity](https://unity.com/). It will work the same way as having it implemented in code.
 
 #### `Module` (ModuleScript)
 
