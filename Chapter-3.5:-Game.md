@@ -10,13 +10,13 @@ This can be safely run in the Editor, as it will simply return default values as
 ### Properties
 ---
 
-### `AddStrikes` (`Action<GameObject, int>`)
+### `AddStrikes` (Action<GameObject, int>)
 
 Gets a callable method that will add strikes to the bomb that comes from the caller.
 
 Negative numbers are supported.
 
-### `SetStrikes` (`Action<GameObject, int>`)
+### `SetStrikes` (Action<GameObject, int>)
 
 Gets a callable method that will set strikes to the bomb that comes from the caller.
 
