@@ -5,7 +5,7 @@
 
 It contains nested classes for each part of the game it needs to access.
 
-Anything inside this class should not be run on Unity as this makes it search for the game's dll, causing many errors.
+This can be safely run in the Editor, as it will simply return default values as specified in the XML documentation.
 
 ### Properties
 ---
