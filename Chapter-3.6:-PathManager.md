@@ -4,6 +4,23 @@
 
 None of the code within this class should be run on the editor, so please use the property `IsEditor` from ModuleScript or the global `Application.isEditor`.
 
+### Getting the current name/version of `KeepCoding`
+
+You can easily do that by calling these methods.
+
+```cs
+var name = PathManager.AssemblyName;
+var version = PathManager.Version;
+```
+
+### Combining paths
+
+You can combine paths by putting in as many paths as you want.
+
+```cs
+string path = CombineMultiple("folder", "subfolder", "file.extension");
+```
+
 ### Getting the name of an assembly
 ---
 
@@ -54,50 +71,24 @@ To get the `ModInfo` of a mod, simply type the Id of the mod you wish to grab th
 var selfModInfo = PathManager.GetModInfo(GetType());
 ```
 
-### Loading video clips
+### Loading assets
 ---
 
-In order to get video clips to show up in the game, you first need to create a bundle file.
+In order to get assets to show up in the game, you first need to create a bundle file.
 
 Simply assign your videos a tag, except instead of mod.bundle, it should be something else.
 
 Then, go into the AssetBundler and be sure to include your bundle as a valid file alongside `mod.bundle`.
 
-From there, you can call the method, this requires the name of your assembly, and the name of the bundle file.
+From there, you can call the method, this requires the name of your assembly, and the name of the bundle file. In this example, we will get [`VideoClip[]`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/Video.VideoClip.html).
 
 ```cs
-PathManager.LoadVideoClips(GetType(), "myBundleName");
+PathManager.GetAssets<VideoClip>(GetType(), "myBundleName");
 ```
 
-This returns an IEnumerator, the last of which will contain the video files.
+This returns the video clips.
 
-A basic way of grabbing them could be along the lines of:
-
-```cs
-var clips = new VideoClip[0];
-
-var enumerator = KeepCoding.PathManager.LoadVideoClips(GetType(), "hex");
-
-while (enumerator.MoveNext())
-{
-    if (enumerator.Current.GetType() == typeof(VideoClip[]))
-    {
-        clips = (VideoClip[])enumerator.Current;
-    }
-}
-```
-
-Or alternatively...
-```cs
-var enumerator = KeepCoding.PathManager.LoadVideoClips(GetType(), "hex");
-
-var obj = enumerator.AsEnumerable().Cast<object>().Last();
-
-if (obj.GetType() == typeof(VideoClip[]))
-    clips = (VideoClip[])clips;
-```
-
-Bare in mind that the game may lag since it won't be running the [`IEnumerator`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator?view=net-5.0) asynchronously.
+Bare in mind that the game may lag if a large number of modules call this method since it won't be running the [`IEnumerator`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator?view=net-5.0) asynchronously.
 
 ### Loading unmanaged libraries
 ---
