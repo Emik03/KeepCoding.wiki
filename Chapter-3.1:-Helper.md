@@ -231,3 +231,15 @@ Checks for null of the argument provided, and will throw on null a [`NullReferen
 
 #### `InsertNewlines()`
 Adds line breaks to a string, best used for `TextMesh` to not require adding line breaks manually to long stretches of text.
+
+#### `Split()`
+Identical to [`string.Split()`](https://docs.microsoft.com/en-us/dotnet/api/system.string.split?view=net-5.0), except a string can be passed in instead of creating a character array.
+
+#### `SplitBy<T>()`
+Splits an [`IEnumerable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=net-5.0) in two based on the function that is provided, where true will put it in the first item of the tuple and false on the second. Both [`IEnumerable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=net-5.0)s are guaranteed to be empty.
+
+#### `Suppress()`
+Takes an [Action](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=net-5.0) and calls it around a try-catch, you can specify the types of [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception?view=net-5.0)s it should catch.
+
+#### `Suppress<T>()`
+Same as `Suppress()`, except it takes a [Func<T>](https://docs.microsoft.com/en-us/dotnet/api/system.func-1?view=net-5.0).
