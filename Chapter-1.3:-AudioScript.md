@@ -48,6 +48,9 @@ Returns the current volume that is being set to.
 #### `Volume` (float)
 The volume of the source.
 
+#### `AudioClips` ([`AudioClip[]`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/AudioClip.html))
+All of the audio clips that are able to be played.
+
 #### `AudioSource` ([`AudioSource`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/AudioSource.html))
 Returns the audio source used by this class.
 
