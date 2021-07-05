@@ -114,6 +114,22 @@ It uses `CurrentControlType` to check if it's any of `ControlType.Gaze`, `Contro
 
 Gets the current controller type of the game.
 
+### `MasterAudio` (nested class)
+
+`MasterAudio` allows access into the master channel that the game uses to play sounds.
+
+### Properties
+
+#### `IsGroupInfo` (Func<string, bool>)
+Determines whether a given string has a group info.
+
+#### `GroupInfo` (Func<string, object>)
+Gets the group info of a given string.
+
+Since a reference to the game isn't allowed under Unity it has to be boxed around object.
+
+The true type is `AudioGroupInfo`, part of `Assembly-CSharp.dll`.
+
 ### `Mission` (nested class)
 ---
 
