@@ -83,7 +83,7 @@ var a = (2 + 1).Call(i => Debug.Log(++i)); // 4
 Debug.Log(a); // 3
 ```
 
-You can also use an array and pass in indices.
+You can also iterate over an array and pass in each index for an [`Action<T1, T2>`](https://docs.microsoft.com/en-us/dotnet/api/system.action-2?view=net-5.0).
 
 ```cs
 var a = new[] { 2, 3 }.Call((i, j) => Debug.Log(i + j)); // Logs 2 then 4
@@ -118,9 +118,6 @@ Returns the last element which doesn't return null, or null if all of them retur
 var a = new object[] { null, null, 2, null, 3, 4, null };
 Debug.Log(a.FirstValue(n => n)); // 4
 ```
-
-#### `For<T>()`
-Iterates over an array and passes in each index for an [`Action<T1, T2>`](https://docs.microsoft.com/en-us/dotnet/api/system.action-2?view=net-5.0).
 
 #### `Backwards<T>()`
 Reverses a list and returns the new list. The reason for the odd name is because it conflicts with the preexisting `.Reverse()` method.
