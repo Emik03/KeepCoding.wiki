@@ -10,6 +10,8 @@ Before starting, make sure that your classes are using this library. Write this 
 using KeepCoding;
 ```
 
+Refer to the part documents to get yourself started.
+
 By the end of this wiki, you will fully understand the following code...
 
 ```cs
@@ -46,7 +48,9 @@ public class Foo : ModuleScript
         });
     }
 }
+```
 
+```cs
 public class TPFoo : TPScript<Foo>
 {
     public override IEnumerator ForceSolve()
@@ -106,5 +110,3 @@ public class TPFoo : TPScript<Foo>
     }
 }
 ```
-
-Refer to the part documents to get yourself started.
