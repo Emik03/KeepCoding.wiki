@@ -107,6 +107,8 @@ public override IEnumerator Process(string command)
 }
 ```
 
+`SendToChatError` is one of the many commands you can `yield` `return` to get Twitch Plays to do something.
+
 Now `i` can be trusted. Let's use Unity's `WaitUntil` method to repeatedly return `null` until the condition is satisfied.
 
 For the condition, we can access the module with `Module`, and use the `IsCorrect` property we created from Step 4.
