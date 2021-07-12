@@ -41,6 +41,19 @@ There are also other methods that cache Unity API's component calls.
 - `Find<T>()`: Caches `Object.FindObjectsOfType<T>()` and returns the first result.
 - `FindAll<T>()`: Caches `Object.FindObjectsOfType<T>()`.
 
+You can also specify your own expensive API call by using `Cache<T>()`.
+
+```cs
+Cache<Object>(() => new[] { this });
+```
+
+With every single method here, you can also use the optional parameter `allowNull` to specify whether it should **throw an error** if the result is null. By default, it is **false**.
+
+```cs
+GetChild<KMSelectable>(allowNull: true);
+Cache<Object>(() => new[] { this }, allowNull: true);
+```
+
 Keep in mind that once a type has been cached, **it will always return the same array**.
 
 ```cs
