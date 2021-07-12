@@ -34,10 +34,10 @@ private float Next { get { return Random.Range(0, 1f); } }
 ...and make the egg go in that direction...
 
 ```cs
-_egg.velocity = new Vector3(Next, Next, Next);
+_egg.GetComponent<RigidBody>().velocity = new Vector3(Next, Next, Next);
 ```
 
-After inserting all of that, we now have this.
+After inserting all of that, we now have a finished module.
 
 ```cs
 using KeepCoding;
@@ -67,9 +67,46 @@ public class Foo : ModuleScript
             return;
         }
 
+        _egg.GetComponent<RigidBody>.velocity = new Vector3(Next, Next, Next);
+
         PlaySound(Sound.CorrectChime);
         Solve("egg was pressed right :)");
-        _egg.velocity = new Vector3(Next, Next, Next);
+    }
+}
+```
+
+You can alternatively merge the `HandleInteract()` into `Start()`.
+
+```cs
+using KeepCoding;
+using KModkit;
+using System.Linq;
+using UnityEngine;
+
+public class Foo : ModuleScript
+{
+    [SerializeField]
+    private KMSelectable _egg;
+
+    private float Next { get { return Random.Range(0, 1f); } }
+
+    private void Start()
+    {
+        Get<KMSelectable>().Assign(onInteract: 
+        {
+            ButtonEffect(_egg, 1, Sound.ButtonPress);
+
+            if (TimeLeft % 10 != Get<KMBombInfo>().GetSerialNumberDigits().Last())
+            {
+                Strike("egg was pressed wrong :(");
+                return;
+            }
+
+            _egg.GetComponent<RigidBody>.velocity = new Vector3(Next, Next, Next);
+
+            PlaySound(Sound.CorrectChime);
+            Solve("egg was pressed right :)");
+        });
     }
 }
 ```
