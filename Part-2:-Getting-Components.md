@@ -18,7 +18,7 @@ private KMBombModule _module2;
 
 private void Start()
 {
-    _egg2 = GetComponent<KMBombModule>();
+    _module2 = GetComponent<KMBombModule>();
 }
 ```
 
