@@ -34,7 +34,7 @@ private float Next { get { return Random.Range(0, 1f); } }
 ...and make the egg go in that direction...
 
 ```cs
-_egg.GetComponent<RigidBody>().velocity = new Vector3(Next, Next, Next);
+egg.GetComponent<RigidBody>().velocity = new Vector3(Next, Next, Next);
 ```
 
 After inserting all of that, we now have a finished module.
@@ -61,7 +61,7 @@ public class Foo : ModuleScript
 
     private void HandleInteract()
     {
-        ButtonEffect(_egg, 1, Sound.ButtonPress);
+        ButtonEffect(egg, 1, Sound.ButtonPress);
 
         if (!IsCorrect)
         {
@@ -98,7 +98,7 @@ public class Foo : ModuleScript
     {
         egg.Assign(onInteract: 
         {
-            ButtonEffect(_egg, 1, Sound.ButtonPress);
+            ButtonEffect(egg, 1, Sound.ButtonPress);
 
             if (!IsCorrect)
             {
@@ -106,7 +106,7 @@ public class Foo : ModuleScript
                 return;
             }
 
-            _egg.GetComponent<RigidBody>.velocity = new Vector3(Next, Next, Next);
+            egg.GetComponent<RigidBody>.velocity = new Vector3(Next, Next, Next);
 
             PlaySound(Sound.CorrectChime);
             Solve("egg was pressed right :)");
