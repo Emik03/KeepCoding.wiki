@@ -53,7 +53,7 @@ Strike("Incorrect input!");
 Solve("Correct input!");
 ```
 
-Now our class looks like this.
+Now our class looks like this. The `internal` keyword will be useful to get `TP` to access this variable.
 
 ```cs
 using KeepCoding;
@@ -63,6 +63,8 @@ using UnityEngine;
 
 public class Foo : ModuleScript
 {
+    internal bool IsCorrect { get { return TimeLeft % 10 == Get<KMBombInfo>().GetSerialNumberDigits().Last(); } }
+
     [SerializeField]
     private KMSelectable _egg;
 
@@ -73,7 +75,7 @@ public class Foo : ModuleScript
 
     private void HandleInteract()
     {
-        if (TimeLeft % 10 != Get<KMBombInfo>().GetSerialNumberDigits().Last())
+        if (!IsCorrect)
         {
             Strike("egg was pressed wrong :(");
             return;
