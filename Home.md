@@ -10,4 +10,8 @@ Before starting, make sure that your classes are using this library. Write this 
 using KeepCoding;
 ```
 
+By the end of this wiki, you will have written the following code...
+
+```cs
+
 Refer to the part documents to get yourself started.
