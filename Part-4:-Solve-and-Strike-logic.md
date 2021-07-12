@@ -66,11 +66,11 @@ public class Foo : ModuleScript
     internal bool IsCorrect { get { return TimeLeft % 10 == Get<KMBombInfo>().GetSerialNumberDigits().Last(); } }
 
     [SerializeField]
-    private KMSelectable _egg;
+    internal KMSelectable _egg;
 
     private void Start()
     {
-        Get<KMSelectable>().Assign(onInteract: HandleInteract);
+        egg.Assign(onInteract: HandleInteract);
     }
 
     private void HandleInteract()
