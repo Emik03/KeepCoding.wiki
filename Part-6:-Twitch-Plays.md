@@ -109,4 +109,46 @@ public override IEnumerator Process(string command)
 
 Now `i` can be trusted. Let's use Unity's `WaitUntil` method to repeatedly return `null` until the condition is satisfied.
 
+For the condition, we can access the module with `Module`, and use the `IsCorrect` property we created from Step 4.
+
 ```cs
+public override IEnumerator Process(string command)
+{
+    string[] split = command.Split();
+
+    if (!IsMatch(split[0], "press"))
+        yield break;
+
+    // Return something to indicate that the command is valid.
+    yield return null;
+
+    // We need to see if there are a correct number of parameters.
+    if (split.Length != 2)
+    {
+        yield return SendToChatError(split.Length == 1 ? "You must specify an argument!" : "Too many arguments!");
+        yield break;
+    }
+
+    // The parameter can only be a character long.
+    if (split[1].Length != 1)
+    {
+        yield return SendToChatError("The parameter is too long!");
+        yield break;
+    }
+
+    // The parameter can only be a character long.
+    int i;
+
+    if (!int.TryParse(split[1][0].ToString(), out int i))
+    {
+        yield return SendToChatError("The parameter is not a number!");
+        yield break;
+    }
+
+    // This waits until the user has their digit as the last timer.
+    yield return new WaitUntil(() => i == Module.TimeLeft);
+    
+    // Press the egg.
+    yield return new[] { Module.egg };
+}
+```
