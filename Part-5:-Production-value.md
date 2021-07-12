@@ -75,7 +75,7 @@ public class Foo : ModuleScript
 }
 ```
 
-You can alternatively merge the `HandleInteract()` into `Start()`.
+You can alternatively merge the `HandleInteract()` into `Start()`...
 
 ```cs
 using KeepCoding;
