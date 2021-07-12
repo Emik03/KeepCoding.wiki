@@ -60,19 +60,3 @@ Keep in mind that once a type has been cached, **it will always return the same 
 GetAll<Component>();
 FindAll<Component>(); // This returns the same array of components from Get<T>(), because the type Component already been cached by Get<T>()!
 ```
-
-With this information, we can obtain an instance of the bomb module.
-With this information, we can start writing the first pieces of logic in our module.
-
-```cs
-public class Foo : ModuleScript
-{
-    [SerializeField]
-    private KMSelectable _egg;
-
-    private void Start()
-    {
-        var module = Get<KMBombModule>();
-    }
-}
-```
