@@ -59,6 +59,9 @@ With this information, we can start writing the first pieces of logic in our mod
 ```cs
 public class Foo : ModuleScript
 {
+    [SerializeField]
+    private KMSelectable _egg;
+
     private void Start()
     {
         Get<KMSelectable>().Assign(onInteract: HandleInteract)
