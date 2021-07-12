@@ -47,10 +47,13 @@ using UnityEngine;
 
 public class Foo : ModuleScript
 {
+    internal bool IsCorrect { get { return TimeLeft % 10 == Get<KMBombInfo>().GetSerialNumberDigits().Last(); } }
+
+    private float Next { get { return Random.Range(0, 1f); } }
+
     [SerializeField]
     private KMSelectable _egg;
 
-    private float Next { get { return Random.Range(0, 1f); } }
 
     private void Start()
     {
@@ -61,7 +64,7 @@ public class Foo : ModuleScript
     {
         ButtonEffect(_egg, 1, Sound.ButtonPress);
 
-        if (TimeLeft % 10 != Get<KMBombInfo>().GetSerialNumberDigits().Last())
+        if (!IsCorrect)
         {
             Strike("egg was pressed wrong :(");
             return;
@@ -85,6 +88,8 @@ using UnityEngine;
 
 public class Foo : ModuleScript
 {
+    internal bool IsCorrect { get { return TimeLeft % 10 == Get<KMBombInfo>().GetSerialNumberDigits().Last(); } }
+
     [SerializeField]
     private KMSelectable _egg;
 
@@ -96,7 +101,7 @@ public class Foo : ModuleScript
         {
             ButtonEffect(_egg, 1, Sound.ButtonPress);
 
-            if (TimeLeft % 10 != Get<KMBombInfo>().GetSerialNumberDigits().Last())
+            if (!IsCorrect)
             {
                 Strike("egg was pressed wrong :(");
                 return;
