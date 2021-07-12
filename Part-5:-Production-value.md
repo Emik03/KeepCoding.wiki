@@ -52,12 +52,11 @@ public class Foo : ModuleScript
     private float Next { get { return Random.Range(0, 1f); } }
 
     [SerializeField]
-    private KMSelectable _egg;
-
+    internal KMSelectable egg;
 
     private void Start()
     {
-        Get<KMSelectable>().Assign(onInteract: HandleInteract);
+        egg.Assign(onInteract: HandleInteract);
     }
 
     private void HandleInteract()
@@ -91,13 +90,13 @@ public class Foo : ModuleScript
     internal bool IsCorrect { get { return TimeLeft % 10 == Get<KMBombInfo>().GetSerialNumberDigits().Last(); } }
 
     [SerializeField]
-    private KMSelectable _egg;
+    internal KMSelectable egg;
 
     private float Next { get { return Random.Range(0, 1f); } }
 
     private void Start()
     {
-        Get<KMSelectable>().Assign(onInteract: 
+        egg.Assign(onInteract: 
         {
             ButtonEffect(_egg, 1, Sound.ButtonPress);
 
