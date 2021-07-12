@@ -4,28 +4,28 @@ If we simplify the rules of the module, we have:
 
 > "Press the egg when the last digit of the timer is equal to the last digit of the serial number."
 
-The first thing to incorporate is getting the egg `KMSelectable`.
+The first thing to understand is getting a component.
 
 There are normally 2 main methods in doing so.
 
 ```cs
 // Method 1: Assign this from Unity.
 [SerializeField]
-private KMSelectable _egg1;
+private KMBombModule _module1;
 
-// Method 2: Use GetComponentInChildren<KMSelectable> and cache the result.
-private KMSelectable _egg2;
+// Method 2: Use GetComponent<KMBombModule> and cache the result.
+private KMBombModule _module2;
 
 private void Start()
 {
-    _egg2 = GetComponentInChildren<KMSelectable>();
+    _egg2 = GetComponent<KMBombModule>();
 }
 ```
 
-`KeepCoding` offers a convenient third solution, which doesn't require declaring a field, and uses a method from `CacheableBehaviour`.
+`KeepCoding` offers a better solution for Method 2, which doesn't require declaring a field, and uses a method from `CacheableBehaviour`.
 
 ```cs
-GetChild<KMSelectable>();
+Get<KMBombModule>();
 ```
 
 Wouldn't calling this repeatedly be inefficient? Not in this case, as the method **stores the result after its been called for the first time**.
