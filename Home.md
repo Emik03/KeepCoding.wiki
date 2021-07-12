@@ -20,28 +20,89 @@ using UnityEngine;
 
 public class Foo : ModuleScript
 {
+    internal bool IsCorrect { get { return TimeLeft % 10 != Get<KMBombInfo>().GetSerialNumberDigits().Last(); } }
+
     [SerializeField]
-    private KMSelectable _egg;
+    internal KMSelectable egg;
 
     private float Next { get { return Random.Range(0, 1f); } }
 
     private void Start()
     {
-        Get<KMSelectable>().Assign(onInteract: 
+        egg.Assign(onInteract: 
         {
-            ButtonEffect(_egg, 1, Sound.ButtonPress);
+            ButtonEffect(egg, 1, Sound.ButtonPress);
 
-            if (TimeLeft % 10 != Get<KMBombInfo>().GetSerialNumberDigits().Last())
+            if (!IsCorrect)
             {
                 Strike("egg was pressed wrong :(");
                 return;
             }
 
-            _egg.GetComponent<RigidBody>.velocity = new Vector3(Next, Next, Next);
+            egg.GetComponent<RigidBody>.velocity = new Vector3(Next, Next, Next);
 
             PlaySound(Sound.CorrectChime);
             Solve("egg was pressed right :)");
         });
+    }
+}
+
+public class TPFoo : TPScript<Foo>
+{
+    public override IEnumerator ForceSolve()
+    {
+        yield return new WaitUntil(() => Module.IsCorrect);
+        yield return new[] { Module.egg };
+    }
+
+    public override IEnumerator Process(string command)
+    {
+        string[] split = command.Split();
+
+        if (!IsMatch(split[0], "press"))
+            yield break;
+
+        yield return PressCommand(command);
+    }
+
+    private IEnumerator PressCommand(string command)
+    {
+        // Return something to indicate that the command is valid.
+        yield return null;
+
+        // We need to see if there are a correct number of parameters.
+        if (split.Length != 2)
+        {
+            yield return SendToChatError(split.Length == 1 ? "You must specify an argument!" : "Too many arguments!");
+            yield break;
+        }
+
+        // The parameter can only be a character long.
+        if (split[1].Length != 1)
+        {
+            yield return SendToChatError("The parameter is too long!");
+            yield break;
+        }
+
+        yield return ParseInput(command);
+    }
+    
+    private IEnumerator ParseInput(string command)
+    {
+        // The parameter can only be a character long.
+        int i;
+
+        if (!int.TryParse(split[1][0].ToString(), out int i))
+        {
+            yield return SendToChatError("The parameter is not a number!");
+            yield break;
+        }
+
+        // This waits until the user has their digit as the last timer.
+        yield return new WaitUntil(() => i == Module.TimeLeft);
+    
+        // Press the egg.
+        yield return new[] { Module.egg };
     }
 }
 ```
