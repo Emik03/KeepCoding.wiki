@@ -152,3 +152,79 @@ public override IEnumerator Process(string command)
     yield return new[] { Module.egg };
 }
 ```
+
+For the autosolver, it's really easy. We just need to wait until the timer rolls around to the correct time, luckily we have already incorporated `IsCorrect`, so let's use that.
+
+```cs
+public override IEnumerator ForceSolve()
+{
+    yield return new WaitUntil(() => Module.IsCorrect);
+    yield return new[] { Module.egg };
+}
+```
+
+Another useful feature about `KeepCoding` is that when you return an `IEnumerator`, it will iterate over it and return its items before sending it to Twitch Plays. This means that we can split the method like so and it will work the same...
+
+```cs
+using KeepCoding;
+using UnityEngine;
+
+public class TPFoo : TPScript<Foo>
+{
+    public override IEnumerator ForceSolve()
+    {
+        yield return new WaitUntil(() => Module.IsCorrect);
+        yield return new[] { Module.egg };
+    }
+
+    public override IEnumerator Process(string command)
+    {
+        string[] split = command.Split();
+
+        if (!IsMatch(split[0], "press"))
+            yield break;
+
+        yield return PressCommand(command);
+    }
+
+    private IEnumerator PressCommand(string command)
+    {
+        // Return something to indicate that the command is valid.
+        yield return null;
+
+        // We need to see if there are a correct number of parameters.
+        if (split.Length != 2)
+        {
+            yield return SendToChatError(split.Length == 1 ? "You must specify an argument!" : "Too many arguments!");
+            yield break;
+        }
+
+        // The parameter can only be a character long.
+        if (split[1].Length != 1)
+        {
+            yield return SendToChatError("The parameter is too long!");
+            yield break;
+        }
+
+        yield return ParseInput(command);
+    }
+    
+    private IEnumerator ParseInput(string command)
+    {
+        // The parameter can only be a character long.
+        int i;
+
+        if (!int.TryParse(split[1][0].ToString(), out int i))
+        {
+            yield return SendToChatError("The parameter is not a number!");
+            yield break;
+        }
+
+        // This waits until the user has their digit as the last timer.
+        yield return new WaitUntil(() => i == Module.TimeLeft);
+    
+        // Press the egg.
+        yield return new[] { Module.egg };
+    }
+}
+```
