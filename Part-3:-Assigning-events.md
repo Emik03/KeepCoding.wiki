@@ -57,6 +57,10 @@ Get<KMSelectable>.Assign(overrideReturn: true, onInteract: Foo);
 With this information, we can start writing the first pieces of logic in our module.
 
 ```cs
+using KeepCoding;
+using System;
+using UnityEngine;
+
 public class Foo : ModuleScript
 {
     [SerializeField]
@@ -64,7 +68,7 @@ public class Foo : ModuleScript
 
     private void Start()
     {
-        Get<KMSelectable>().Assign(onInteract: HandleInteract)
+        Get<KMSelectable>().Assign(onInteract: HandleInteract);
     }
 
     private void HandleInteract()
