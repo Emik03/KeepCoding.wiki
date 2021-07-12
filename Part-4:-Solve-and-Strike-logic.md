@@ -68,7 +68,7 @@ public class Foo : ModuleScript
 
     private void Start()
     {
-        Get<KMSelectable>().Assign(onInteract: HandleInteract)
+        Get<KMSelectable>().Assign(onInteract: HandleInteract);
     }
 
     private void HandleInteract()
