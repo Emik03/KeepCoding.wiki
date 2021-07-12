@@ -54,7 +54,7 @@ Normally this is correct in most cases, but if you do need to specify, you can u
 Get<KMSelectable>.Assign(overrideReturn: true, onInteract: Foo);
 ```
 
-With this information, we can start writing the first pieces of logic in our module.
+With this information, we can start writing the first pieces of logic in our module. The `internal` keyword is for later when we implement Twitch Plays support.
 
 ```cs
 using KeepCoding;
