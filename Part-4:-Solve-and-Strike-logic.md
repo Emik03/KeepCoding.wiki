@@ -66,7 +66,7 @@ public class Foo : ModuleScript
     internal bool IsCorrect { get { return TimeLeft % 10 == Get<KMBombInfo>().GetSerialNumberDigits().Last(); } }
 
     [SerializeField]
-    internal KMSelectable _egg;
+    internal KMSelectable egg;
 
     private void Start()
     {
