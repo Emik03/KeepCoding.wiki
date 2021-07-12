@@ -64,11 +64,11 @@ using UnityEngine;
 public class Foo : ModuleScript
 {
     [SerializeField]
-    private KMSelectable _egg;
+    internal KMSelectable egg;
 
     private void Start()
     {
-        Get<KMSelectable>().Assign(onInteract: HandleInteract);
+        egg.Assign(onInteract: HandleInteract);
     }
 
     private void HandleInteract()
