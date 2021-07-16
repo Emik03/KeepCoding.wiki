@@ -39,7 +39,7 @@ There are also other methods that cache Unity API's component calls.
 - `GetParent<T>()`: Caches `Component.GetComponentsInParent<T>()` and returns the first result.
 - `GetParents<T>()`: Caches `Component.GetComponentsInParent<T>()`.
 - `Find<T>()`: Caches `Object.FindObjectsOfType<T>()` and returns the first result.
-- `FindAll<T>()`: Caches `Object.FindObjectsOfType<T>()`.
+- `Finds<T>()`: Caches `Object.FindObjectsOfType<T>()`.
 
 You can also specify your own expensive API call by using `Cache<T>()`.
 
