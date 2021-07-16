@@ -163,9 +163,11 @@ For the autosolver, it's really easy. We just need to wait until the timer rolls
 public override IEnumerator ForceSolve()
 {
     yield return new WaitUntil(() => Module.IsCorrect);
-    yield return new[] { Module.egg };
+    Module.egg.OnInteract();
 }
 ```
+
+Keep in mind that the autosolver ignores `KMSelectable`s or `string`s and will not process them, therefore we will use `OnInteract` directly.
 
 Another useful feature about `KeepCoding` is that when you return an `IEnumerator`, it will iterate over it and return its items before sending it to Twitch Plays. This means that we can split the method like so and it will work the same...
 
@@ -178,7 +180,7 @@ public class TPFoo : TPScript<Foo>
     public override IEnumerator ForceSolve()
     {
         yield return new WaitUntil(() => Module.IsCorrect);
-        yield return new[] { Module.egg };
+        Module.egg.OnInteract();
     }
 
     public override IEnumerator Process(string command)
