@@ -55,8 +55,8 @@ public class TPFoo : TPScript<Foo>
 {
     public override IEnumerator ForceSolve()
     {
-        yield return new WaitUntil(() => Module.IsCorrect);
-        yield return new[] { Module.egg };
+        yield return YieldUntil(true, () => Module.IsCorrect);
+        Module.egg.OnInteract();
     }
 
     public override IEnumerator Process(string command)
