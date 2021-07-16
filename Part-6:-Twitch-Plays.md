@@ -1,3 +1,5 @@
+For more information about Twitch Plays, refer to the [External Mod Module Support](https://github.com/samfundev/KtaneTwitchPlays/wiki/External-Mod-Module-Support).
+
 To implement Twitch Plays support, you need to create another script.
 
 The script `TPScript` has a generic type. Make the type your original script type that you are implementing Twitch Plays support for...
