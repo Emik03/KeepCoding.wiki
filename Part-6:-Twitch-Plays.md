@@ -162,7 +162,7 @@ For the autosolver, it's really easy. We just need to wait until the timer rolls
 ```cs
 public override IEnumerator ForceSolve()
 {
-    yield return new WaitUntil(() => Module.IsCorrect);
+    yield return YieldUntil(true, () => Module.IsCorrect);
     Module.egg.OnInteract();
 }
 ```
