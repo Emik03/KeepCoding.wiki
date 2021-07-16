@@ -179,7 +179,7 @@ public class TPFoo : TPScript<Foo>
 {
     public override IEnumerator ForceSolve()
     {
-        yield return new WaitUntil(() => Module.IsCorrect);
+        yield return YieldUntil(true, () => Module.IsCorrect);
         Module.egg.OnInteract();
     }
 
