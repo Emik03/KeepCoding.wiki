@@ -57,6 +57,6 @@ Cache<Object>(() => new[] { this }, allowNull: true);
 Keep in mind that once a type has been cached, **it will always return the same array**.
 
 ```cs
-GetAll<Component>();
-FindAll<Component>(); // This returns the same array of components from Get<T>(), because the type Component already been cached by Get<T>()!
+Get<Component>();
+Finds<Component>(); // This returns the same array of components from Get<T>(), because the type Component already been cached by Get<T>()!
 ```
