@@ -101,7 +101,7 @@ public override IEnumerator Process(string command)
     // The parameter can only be a character long.
     int i;
 
-    if (!int.TryParse(split[1][0].ToString(), out int i))
+    if (!int.TryParse(split[1][0].ToString(), int i))
     {
         yield return SendToChatError("The parameter is not a number!");
         yield break;
