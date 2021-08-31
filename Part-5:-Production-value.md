@@ -96,7 +96,7 @@ public class Foo : ModuleScript
 
     private void Start()
     {
-        egg.Assign(onInteract: 
+        egg.Assign(onInteract: () =>
         {
             ButtonEffect(egg, 1, Sound.ButtonPress);
 
