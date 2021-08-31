@@ -4,9 +4,13 @@
 
 For more information about each method that `AudioScript` has, refer to the [exhaustive documentation's `AudioScript` page](https://github.com/Emik03/KeepCoding/blob/main/Documentation/AudioScript.md).
 
+---
+
 # The problem
 
 Despite this library being strongly named which would normally allow multiple different versions of this library to be loaded, Unity is unable to distinguish the libraries from each other with components declared in this library if "Parallel Mod Loading" is enabled. As such, KeepCoding 10+ has changed AudioScript to be `abstract` which no longer allows you to attach it to your scripts directly.
+
+---
 
 # The fix
 
