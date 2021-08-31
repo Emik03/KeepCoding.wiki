@@ -1,3 +1,5 @@
+# Part 1: Class Inheritance
+
 To understand the main focus of the library, we first need to think about **Class Inheritance**.
 
 Normally, a modded module's class definition would look like this...
