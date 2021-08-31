@@ -1,4 +1,4 @@
-# Wiki
+# Introduction
 
 This wiki covers the basics of this library. If you need a detailed reference, refer to the [exhaustive documentation](https://github.com/Emik03/KeepCoding/blob/main/Documentation/KeepCoding.md).
 
