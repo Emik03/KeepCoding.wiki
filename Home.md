@@ -12,6 +12,8 @@ using KeepCoding;
 
 Refer to the part documents to get yourself started.
 
+# Example Code
+
 By the end of this wiki, you will fully understand the following code...
 
 ```cs
@@ -31,7 +33,7 @@ public class Foo : ModuleScript
 
     private void Start()
     {
-        egg.Assign(onInteract: 
+        egg.Assign(onInteract: () =>
         {
             ButtonEffect(egg, 1, Sound.ButtonPress);
 
