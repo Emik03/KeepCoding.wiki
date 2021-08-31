@@ -12,6 +12,8 @@ using KeepCoding;
 
 Refer to the part documents to get yourself started.
 
+---
+
 # Example Code
 
 By the end of this wiki, you will fully understand the following code...
