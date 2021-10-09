@@ -129,7 +129,7 @@ private void Start()
     GetComponent<KMSelectable>.OnInteract += Bar;
 }
 
-private KMSelectable.OnInteractHandler Bar()
+private bool Bar()
 {
     return false;
 }
