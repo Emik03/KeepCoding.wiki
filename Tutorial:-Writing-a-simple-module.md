@@ -23,13 +23,13 @@ But wait, are we not inheriting from `MonoBehaviour` anymore? How can we attach 
 In this case it's fine, because if we look at `ModuleScript`'s definition...
 
 ```cs
-public abstract class ModuleScript : CacheableBehaviour, IDump, ILog
+public abstract class ModuleScript : CacheableBehaviour, IAwake, IDump, ILog
 ```
 
 ...then look at `CacheableBehaviour`'s definition...
 
 ```cs
-public class CacheableBehaviour : MonoBehaviour
+public abstract class CacheableBehaviour : MonoBehaviour
 ```
 
 ...it eventually inherits `MonoBehaviour`!
